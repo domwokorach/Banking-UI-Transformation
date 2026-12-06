@@ -1,0 +1,196 @@
+/* Tablet: two columns (banking + developer) with Jenkins beneath. Mobile: one panel at a time. */
+@media (max-width: 1199.98px) {
+  body.eng {
+    min-height: 100dvh;
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'bank dev' 'jenkins jenkins';
+    gap: 0.5rem;
+    height: auto;
+  }
+  .workspace .gutter {
+    display: none;
+  }
+  #panel-bank {
+    grid-area: bank;
+    height: 75vh;
+    min-height: 440px;
+  }
+  #panel-dev {
+    grid-area: dev;
+    height: 75vh;
+    min-height: 440px;
+  }
+  #panel-jenkins {
+    grid-area: jenkins;
+    height: auto;
+    min-height: 520px;
+  }
+  #panel-jenkins .panel__body {
+    overflow: visible;
+  }
+  .workspace[data-focus] {
+    grid-template-areas: 'only';
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace[data-focus='bank'] #panel-bank,
+  .workspace[data-focus='dev'] #panel-dev,
+  .workspace[data-focus='jenkins'] #panel-jenkins {
+    grid-area: only;
+    height: calc(100dvh - 12rem);
+    min-height: 420px;
+  }
+  .panel[data-state='min'] {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 899.98px) {
+  .topbar__burger {
+    display: inline-grid;
+  }
+  .topbar__menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    padding-top: 0.5rem;
+  }
+  .topbar.is-open .topbar__menu {
+    display: flex;
+  }
+  .wf {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wf .btn,
+  .scn select {
+    min-height: 2.75rem;
+  }
+  .scn {
+    justify-content: space-between;
+  }
+  .topbar__links {
+    flex-direction: column;
+    gap: 0;
+  }
+  .topbar__links a {
+    padding: 0.7rem 0;
+    border-top: 1px solid #25314b;
+    min-height: 2.75rem;
+  }
+  .wfbar__list {
+    columns: 1;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+}
+@media (max-width: 699.98px) {
+  .mtabs {
+    display: flex;
+    background: #111a2e;
+    border-bottom: 1px solid #25314b;
+    position: sticky;
+    top: 0;
+    z-index: 25;
+  }
+  .mtabs [role='tab'] {
+    flex: 1;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: #9fb0cc;
+    padding: 0.8rem 0.25rem;
+    min-height: 2.9rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mtabs [role='tab'][aria-selected='true'] {
+    color: #fff;
+    border-bottom-color: #5b8cff;
+  }
+  .workspace {
+    display: block;
+    padding: 0.35rem;
+  }
+  .workspace > .panel {
+    display: none;
+    width: 100%;
+    height: calc(100dvh - 10.5rem);
+    min-height: 440px;
+  }
+  .workspace[data-active='bank'] #panel-bank,
+  .workspace[data-active='dev'] #panel-dev,
+  .workspace[data-active='jenkins'] #panel-jenkins {
+    display: flex;
+  }
+  #panel-jenkins .panel__body {
+    overflow: auto;
+  }
+  .workspace[data-focus] > .panel {
+    display: none !important;
+  }
+  .workspace[data-focus='bank'] #panel-bank,
+  .workspace[data-focus='dev'] #panel-dev,
+  .workspace[data-focus='jenkins'] #panel-jenkins {
+    display: flex !important;
+  }
+  .workspace[data-focus='bank'][data-active] #panel-bank {
+    height: calc(100dvh - 10.5rem);
+  }
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .chip,
+  .jk-btn {
+    min-height: 2.5rem;
+  }
+  .jk-info {
+    grid-template-columns: auto 1fr;
+  }
+  .rel-gates li {
+    grid-template-columns: 1.3rem 1fr;
+  }
+  .rel-gates .dt {
+    grid-column: 2;
+  }
+  .tc-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cr-split {
+    grid-template-columns: 1fr;
+  }
+  .dt-row {
+    grid-template-columns: 1fr;
+  }
+  .dt-src {
+    text-align: left;
+  }
+  .panel__sub {
+    display: none;
+  }
+  .disclaimer {
+    font-size: 0.7rem;
+  }
+  .term__chips {
+    max-height: 5.5rem;
+  }
+}
+@media (min-width: 1200px) {
+  .dt-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 2200px) {
+  body.eng {
+    font-size: 16px;
+  }
+  .workspace {
+    height: calc(100dvh - 10.5rem);
+  }
+}

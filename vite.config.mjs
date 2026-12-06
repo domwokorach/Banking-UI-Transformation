@@ -21,6 +21,7 @@ export default defineConfig(({ command }) => ({
         index: resolve(root, 'index.html'),
         dashboard: resolve(root, 'dashboard.html'),
         statement: resolve(root, 'statement.html'),
+        engineering: resolve(root, 'engineering-demo.html'),
       },
     },
   },

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering workspace - Meridian Bank demo</title>
+  <meta name="description" content="Simulated engineering workspace: banking UI, Git terminal, DevTools, code review, tests and a Jenkins CI/CD pipeline. Fictional brand, synthetic data.">
+  <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="256x256">
+  <link rel="stylesheet" href="css/engineering/engineering.css">
+  <link rel="stylesheet" href="css/engineering/terminal.css">
+  <link rel="stylesheet" href="css/engineering/pipeline.css">
+  <link rel="stylesheet" href="css/engineering/responsive.css">
+</head>
+<body class="eng" data-page="engineering">
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar__brand">
+      <img src="assets/images/meridian-mark.svg" alt="" width="28" height="27">
+      <div><h1>Engineering workspace</h1><p>Meridian Bank · Digital Transformation Programme</p></div>
+    </div>
+    <button class="icon-btn topbar__burger" id="burger" type="button" aria-expanded="false" aria-controls="topbar-menu" aria-label="Open workspace menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="topbar__menu" id="topbar-menu">
+      <div class="wf" role="group" aria-label="Guided workflow">
+        <button class="btn btn--primary" id="wf-auto" type="button">▶ Run guided demo</button>
+        <button class="btn" id="wf-next" type="button">Next step ▸</button>
+        <button class="btn" id="wf-reset" type="button">Reset</button>
+        <label class="scn"><span>Scenario</span>
+          <select id="scenario" aria-label="Simulation scenario">
+            <option value="happy">Happy path (GO)</option>
+            <option value="warning">Minor risk (CONDITIONAL GO)</option>
+            <option value="failure">Failing tests (NO-GO)</option>
+          </select>
+        </label>
+      </div>
+      <nav class="topbar__links" aria-label="Application pages"><a href="dashboard.html">Banking dashboard</a><a href="statement.html">Statement</a><a href="index.html">Home</a></nav>
+    </div>
+  </header>
+  <section class="wfbar" aria-label="Workflow progress">
+    <button class="wfbar__toggle" id="wf-toggle" type="button" aria-expanded="false" aria-controls="wf-list"><span id="wf-label">Step 0 of 19</span> <span id="wf-title">Ready: press “Run guided demo”</span></button>
+    <div class="wfbar__track" role="progressbar" aria-label="Workflow progress" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" id="wf-prog"><span></span></div>
+    <ol class="wfbar__list" id="wf-list" hidden></ol>
+  </section>
+  <nav class="mtabs" id="mtabs" role="tablist" aria-label="Workspace panels">
+    <button role="tab" type="button" data-tab="bank" aria-selected="true">Banking UI</button>
+    <button role="tab" type="button" data-tab="dev" aria-selected="false">Terminal</button>
+    <button role="tab" type="button" data-tab="jenkins" aria-selected="false">Jenkins</button>
+  </nav>
+  <main class="workspace" id="workspace" data-active="bank" tabindex="-1"></main>
+  <footer class="disclaimer">
+    <p><strong>Digital Transformation Programme — 2014 UI Demonstration.</strong> This engineering workspace illustrates defect resolution, Git workflows, automated testing, Jenkins CI/CD and release risk assessment. Meridian Bank is a fictional brand. All customer information, transactions and simulated engineering results are for demonstration purposes only.</p>
+    <p class="disclaimer__sub">The banking preview on the left is the original 2014-style UI, unchanged. The terminal, DevTools, review, test, Jenkins and release panels are modern tooling simulations built to showcase the workflow. No command is executed, nothing is pushed and nothing is deployed.</p>
+  </footer>
+  <script type="module" src="js/engineering/engineering.js"></script>
+</body>
+</html>

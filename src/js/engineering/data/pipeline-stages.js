@@ -1,0 +1,138 @@
+// Jenkins pipeline model: ten stages in the reference order, three with parallel branches.
+// `real` = wall-clock ms of the animation at speed 1; `nominal` = seconds shown as the stage duration.
+export const COLUMNS = [
+  {
+    id: 'start',
+    label: 'Start',
+    terminal: true,
+    real: 700,
+    nominal: 1,
+    nodes: [{ id: 'start', label: 'Start' }],
+    logs: ['Started by GitHub push (simulated webhook)', 'Obtained Jenkinsfile from git origin/fix/dashboard-responsive-layout'],
+  },
+  {
+    id: 'build',
+    label: 'Build',
+    real: 3200,
+    nominal: 84,
+    nodes: [{ id: 'build', label: 'Build' }],
+    logs: [
+      '$ npm ci',
+      'added 412 packages in 9s',
+      '$ npm run lint',
+      '✔ eslint: 0 problems',
+      '$ npm run test:unit',
+      '✔ vitest: unit + integration passed',
+      '$ npm run build',
+      '✔ vite build: 3 pages, dist/ 412 kB',
+    ],
+  },
+  {
+    id: 'archive',
+    label: 'Archive',
+    real: 2200,
+    nominal: 21,
+    nodes: [
+      { id: 'archive-api', label: 'API' },
+      { id: 'archive-ui', label: 'UI' },
+    ],
+    logs: [
+      '[API] archiveArtifacts public/data/*.json',
+      '[UI] archiveArtifacts dist/**',
+      '[API] fingerprinted 6 files',
+      '[UI] fingerprinted 31 files',
+      '[UI] npm audit --omit=dev: 0 vulnerabilities',
+    ],
+  },
+  {
+    id: 'staging-setup',
+    label: 'Staging Setup',
+    real: 2000,
+    nominal: 38,
+    nodes: [
+      { id: 'ss-api', label: 'API' },
+      { id: 'ss-db', label: 'Database' },
+      { id: 'ss-ui', label: 'UI' },
+    ],
+    logs: [
+      '[API] provisioning staging API container',
+      '[Database] applying synthetic seed data',
+      '[UI] preparing static host',
+      '[Database] 12 accounts, 240 transactions loaded',
+    ],
+  },
+  {
+    id: 'staging-deploy',
+    label: 'Staging Deploy',
+    real: 2200,
+    nominal: 47,
+    nodes: [{ id: 'staging-deploy', label: 'Staging Deploy' }],
+    logs: ['Deploying build to staging.meridian.example (fictional host)', 'Health check /dashboard.html → 200', 'Staging deploy complete'],
+  },
+  {
+    id: 'uat',
+    label: 'UAT Tests',
+    real: 3000,
+    nominal: 126,
+    nodes: [{ id: 'uat', label: 'UAT Tests' }],
+    logs: [
+      '$ npm run test:e2e -- --project=chromium',
+      'Running 118 tests using 4 workers',
+      '✔ functional  (34)',
+      '✔ responsive  (21)',
+      '✔ accessibility (axe) (12)',
+      '✔ regression (30)',
+      '✔ UAT scenarios (21)',
+    ],
+  },
+  {
+    id: 'prod-setup',
+    label: 'Production Setup',
+    real: 2000,
+    nominal: 41,
+    nodes: [
+      { id: 'ps-api', label: 'API' },
+      { id: 'ps-db', label: 'Database' },
+      { id: 'ps-ui', label: 'UI' },
+    ],
+    logs: [
+      '[API] blue/green slot prepared',
+      '[Database] migration dry-run: 0 pending',
+      '[UI] CDN origin prepared',
+      'Rollback snapshot recorded',
+    ],
+  },
+  {
+    id: 'approval',
+    label: 'Production Deploy Approval',
+    gate: true,
+    real: 0,
+    nominal: 0,
+    nodes: [{ id: 'approval', label: 'Production Deploy Approval' }],
+    logs: ['⏸ Waiting for input: "Deploy build to PRODUCTION?" (approver: release-manager)'],
+  },
+  {
+    id: 'prod-deploy',
+    label: 'Production Deploy',
+    real: 2400,
+    nominal: 52,
+    nodes: [{ id: 'prod-deploy', label: 'Production Deploy' }],
+    logs: [
+      'Switching traffic 10% → 50% → 100% (simulated)',
+      'Smoke test /dashboard.html → 200',
+      'Production deploy complete (SIMULATED, nothing was deployed)',
+    ],
+  },
+  { id: 'end', label: 'End', terminal: true, real: 600, nominal: 1, nodes: [{ id: 'end', label: 'End' }], logs: ['Finished: SUCCESS'] },
+];
+
+export const ALL_NODE_IDS = COLUMNS.flatMap((c) => c.nodes.map((n) => n.id));
+export const STATUS_LABEL = {
+  pending: 'Pending',
+  running: 'Running',
+  success: 'Successful',
+  failed: 'Failed',
+  warning: 'Unstable',
+  waiting: 'Awaiting approval',
+  aborted: 'Aborted',
+};
