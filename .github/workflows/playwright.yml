@@ -18,9 +18,39 @@ jobs:
       - run: npx playwright install --with-deps
       - run: npm run lint
       - run: npm run format:check
+      # Unit + integration tests (Vitest, V8 coverage). Fails below the 80% minimum configured in vitest.config.mjs.
+      - name: Unit and integration tests with coverage
+        run: npm run test:coverage
+      # Chromium run of the Playwright suite that records JS + CSS coverage. Reported separately from the unit coverage.
+      - name: Browser E2E tests with coverage (Chromium)
+        if: ${{ !cancelled() }}
+        run: npm run test:coverage:e2e
+      # Prints the combined summary, writes it to the job summary and fails when a mandatory threshold is not met.
+      - name: Coverage summary and thresholds
+        if: ${{ !cancelled() }}
+        run: npm run test:coverage:report -- --require-e2e
+      - name: Check committed coverage badge is current
+        if: ${{ !cancelled() }}
+        run: |
+          if ! git diff --quiet -- docs/badges/coverage.svg; then
+            echo "::warning file=docs/badges/coverage.svg::The README coverage badge differs from the coverage measured in this run. Run npm run test:coverage && npm run test:coverage:report locally and commit docs/badges/coverage.svg."
+          fi
       - run: npm run test:e2e
+        if: ${{ !cancelled() }}
       - run: npm run audit
       - run: npm run lighthouse
+      - name: Upload coverage reports (HTML, JSON, JSON summary, LCOV)
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage-reports
+          path: |
+            reports/coverage/
+            reports/coverage-e2e/
+            reports/coverage-summary.md
+            docs/badges/coverage.svg
+          if-no-files-found: warn
+          retention-days: 30
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

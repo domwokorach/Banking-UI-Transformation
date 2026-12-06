@@ -15,6 +15,7 @@ const PROD_ONLY = /(production|performance)[\\/]/;
 
 module.exports = defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.js', // *.test.js files belong to Vitest (tests/unit, tests/integration)
   outputDir: 'reports/test-results',
   snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}-{platform}{ext}',
   fullyParallel: true,

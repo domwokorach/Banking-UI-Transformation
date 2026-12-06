@@ -1,5 +1,5 @@
 // Secrets / sensitive data scan, synthetic-data verification and visible disclaimer checks.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const fs = require('fs');
 const path = require('path');
 const { PAGES, open } = require('../support/helpers');

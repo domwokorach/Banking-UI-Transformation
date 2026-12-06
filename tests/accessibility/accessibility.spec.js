@@ -1,5 +1,5 @@
 // Accessibility: axe-core (WCAG 2.0/2.1/2.2 A + AA rules), keyboard operation, focus visibility, target size, reflow.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('fs');
 const { PAGES, open } = require('../support/helpers');

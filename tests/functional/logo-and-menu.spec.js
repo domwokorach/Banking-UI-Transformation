@@ -1,5 +1,5 @@
 // Meridian Bank logo placement and the mobile hamburger navigation.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const { APP_PAGES, open } = require('../support/helpers');
 
 const box = async (loc) => await loc.boundingBox();

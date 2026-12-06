@@ -1,5 +1,7 @@
 # Digital Transformation 2014 UI demonstration
 
+![Unit test coverage](docs/badges/coverage.svg)
+
 A fictional, fully responsive internet-banking front end (HTML5, CSS3, vanilla ES modules) built and bundled with **Vite**
 and tested end-to-end with **Playwright**.
 
@@ -44,14 +46,15 @@ npm run dev                # http://localhost:5173/
 │   ├── assets/images/      meridian-banner.svg, meridian-mark.svg, app-illustration.svg, launch-banner.svg, favicon.png
 │   └── data/               accounts.json  transactions.json  notifications.json   (synthetic)
 ├── tests/                  Playwright specs grouped by category (see Testing)
-│   ├── functional/ responsive/ visual/ accessibility/ performance/ security/ production/
-│   ├── support/helpers.js  shared page list, viewports, console/network watcher
+│   ├── unit/ integration/  Vitest (jsdom) suites for src/js
+│   ├── functional/ responsive/ visual/ accessibility/ performance/ security/ production/   Playwright
+│   ├── support/            helpers.js (Playwright), fixtures.js (browser coverage), unit-helpers.js (Vitest)
 │   └── __snapshots__/      visual baselines
 ├── tools/                  audit.js  lighthouse.js  prerender.js  generate-data.js
 ├── docs/                   QA-REPORT.md  DEFECTS-AND-FIXES.md  REORGANISATION.md
 ├── .github/workflows/      CI (lint, format check, tests, audit, Lighthouse)
-├── vite.config.mjs  playwright.config.js  eslint.config.mjs  .prettierrc.json  .editorconfig  .env.example
-└── reports/  dist/         generated – git-ignored
+├── vite.config.mjs  vitest.config.mjs  playwright.config.js  playwright.coverage.config.js  eslint.config.mjs  .prettierrc.json  .editorconfig  .env.example
+└── reports/  dist/         generated – git-ignored (docs/badges/coverage.svg is the one generated file that is committed)
 ```
 
 Design notes:
@@ -76,12 +79,16 @@ Design notes:
 | `npm run format` / `format:check`                                                         | Prettier (HTML and SVG are excluded: prerendered markup is whitespace-sensitive)                     |
 | `npm test`                                                                                | All Chromium tests against the dev server                                                            |
 | `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time                                                                               |
+| `npm run test:unit`                                                                       | Vitest unit + integration tests (`tests/unit`, `tests/integration`, jsdom)                           |
+| `npm run test:coverage`                                                                   | Same, with V8 coverage → `reports/coverage/`; fails below 80%                                        |
+| `npm run test:coverage:e2e`                                                               | Chromium Playwright suite with JS + CSS coverage → `reports/coverage-e2e/`                           |
+| `npm run test:coverage:report`                                                            | Combined summary, uncovered code, threshold check, badge (`docs/badges/coverage.svg`)                |
 | `npm run test:e2e`                                                                        | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build                       |
 | `npm run test:update`                                                                     | Regenerate visual baselines after an intentional change (see note below)                             |
 | `npm run test:report`                                                                     | Open the HTML report (`reports/html`)                                                                |
 | `npm run audit`                                                                           | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse)                                  |
 | `npm run lighthouse`                                                                      | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json` |
-| `npm run test:all`                                                                        | lint + e2e + audit + Lighthouse                                                                      |
+| `npm run test:all`                                                                        | lint + format + coverage (unit, browser) + e2e + audit + Lighthouse                                  |
 | `npm run prerender` / `generate-data`                                                     | Regenerate prerendered markup (dev server must be running) / synthetic transactions                  |
 
 ## Testing
@@ -107,6 +114,28 @@ and rename them to `-linux.png`.
 Outputs (all git-ignored): `reports/html` (HTML report), `reports/results.json`, `reports/screenshots/` (viewport screenshots),
 `reports/axe/`, `reports/test-results/` (failure screenshots and traces). Test ports: 4183 (dev) and 4174 (production preview).
 
+## Code coverage
+
+Two independent measurements, both generated by `npm run test:coverage` / `test:coverage:e2e` and summarised by
+`npm run test:coverage:report` (which also writes `reports/coverage-summary.md`, and the GitHub Actions job summary in CI).
+
+| Measurement                 | Tool                          | Output                                                                                          | Measures                                                |
+| --------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Unit + integration (jsdom)  | Vitest + V8 (`vitest.config`) | `reports/coverage/` (`index.html`, `coverage-final.json`, `coverage-summary.json`, `lcov.info`) | Every file in `src/js`, including files no test imports |
+| Browser E2E (real Chromium) | Playwright + monocart         | `reports/coverage-e2e/` (same formats, plus `coverage-report.json` for CSS)                     | JS (via source maps) and CSS rules the browser used     |
+
+- **Thresholds.** The mandatory minimum is **80%** for statements, branches, functions and lines (JS, both measurements);
+  the preferred target is **95%**. Vitest enforces the minimum itself; `test:coverage:report` enforces it for the browser run
+  and exits non-zero on any breach. CSS has no statements or branches: it is judged on used bytes and lines against a 70%
+  regression floor, because state- and breakpoint-specific rules are never all exercised by one browser run.
+- **Not merged.** jsdom and Chromium execute the same source differently, so adding the two reports would double count. They are
+  reported side by side. The badge shows the **lowest of the four unit/integration metrics**, as measured by the last run.
+- **Browser coverage** is recorded by the `tests/support/fixtures.js` drop-in for `@playwright/test`, only when
+  `E2E_COVERAGE=1` (set by `playwright.coverage.config.js`); normal runs are unchanged. It uses the Vite dev server, so scripts
+  map one-to-one onto `src/`. Specs that open their own browser contexts are not recorded.
+- **Refreshing the badge.** Run `npm run test:coverage && npm run test:coverage:report` and commit `docs/badges/coverage.svg`.
+  CI raises a warning if the committed badge differs from the coverage it measured.
+
 ## Security and data
 
 - All data in `public/data/*.json` is synthetic and deterministic (`tools/generate-data.js`). There are no real customers,
@@ -120,3 +149,13 @@ Brand name, logo, regulatory marks and copy are fictional; some colours were adj
 proprietary typeface; the entry page offers a demo button instead of collecting credentials. Details are in
 [docs/QA-REPORT.md](docs/QA-REPORT.md); the full list of changes from this reorganisation is in
 [docs/REORGANISATION.md](docs/REORGANISATION.md).
+
+## Engineering workspace (simulated)
+
+`npm run dev`, then open <http://localhost:5173/engineering-demo.html>. The original banking UI stays at <http://localhost:5173/dashboard.html> and is embedded unchanged (same-origin iframe, allow-listed pages only, so the workspace can never load itself).
+
+Three resizable columns (40 / 25 / 35 %): banking preview, a developer workspace (animated terminal, simulated DevTools, code review, test and coverage dashboard) and a simulated Jenkins pipeline with release-risk assessment. **Run guided demo** plays the 19-step defect-to-production workflow; it stops at the production approval gate until you press **Approve Deployment**. The **Scenario** selector switches between GO, CONDITIONAL GO and NO-GO (failing tests) outcomes. Append `?speed=10` to the URL to run faster.
+
+- Everything is a simulation: no command executes, nothing is pushed or deployed, and all test/coverage numbers are labelled simulated.
+- The terminal is a vanilla-JS equivalent of the Aceternity Terminal (that component is React-only; the project is vanilla JS + Vite, so it was not installed).
+- Code lives in `src/js/engineering/`, styles in `src/css/engineering/`, tests in `tests/unit/engineering-core.test.js`, `tests/integration/engineering-components.test.js` and `tests/functional/engineering-demo.spec.js`. `Jenkinsfile` mirrors the pipeline stages for reference.

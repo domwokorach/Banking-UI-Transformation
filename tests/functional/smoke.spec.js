@@ -1,5 +1,5 @@
 // Every page loads cleanly: no console errors, failed requests, broken images or off-origin traffic.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const { PAGES, watch, open } = require('../support/helpers');
 
 for (const p of PAGES) {

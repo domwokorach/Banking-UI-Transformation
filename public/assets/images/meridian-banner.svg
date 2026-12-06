@@ -2,8 +2,12 @@
   <rect width="2172" height="724" fill="#026142"/>
   <text x="130" y="425" fill="#fff" font-family="'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="190" font-weight="700" textLength="1350" lengthAdjust="spacingAndGlyphs">MERIDIAN BANK</text>
   <rect x="1550" y="125" width="485" height="460" fill="#fff"/>
-  <g transform="translate(1612 190) scale(6.3)">
-    <path d="M10 44V14l18 18 18-18v30" fill="none" stroke="#016A4D" stroke-width="5" stroke-linejoin="miter"/>
-    <path d="M6 44h44" stroke="#7FAC30" stroke-width="4"/>
+  <g transform="translate(1550 125) scale(0.97)">
+    <g transform="translate(-7.5 -1)"><g fill="none" stroke-linecap="round" stroke-width="22">
+        <circle cx="250" cy="239" r="150" stroke="#026142"/>
+        <ellipse cx="250" cy="239" rx="63" ry="150" stroke="#026142"/>
+        <path d="M100 239H400" stroke="#026142"/>
+        <path d="M250 89V389" stroke="#7FAC30"/>
+      </g></g>
   </g>
 </svg>

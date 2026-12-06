@@ -1,5 +1,5 @@
 // Form behaviour: simulated payment/transfer dialog and statement filters.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const { open } = require('../support/helpers');
 
 test.describe('payment / transfer dialog', () => {

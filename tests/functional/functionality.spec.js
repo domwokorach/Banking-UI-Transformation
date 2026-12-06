@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 
 test.describe('entry', () => {
   test('demo access button goes straight to the dashboard and no credentials are requested @cross', async ({ page }) => {

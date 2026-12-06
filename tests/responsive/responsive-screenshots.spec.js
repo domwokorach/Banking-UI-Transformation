@@ -1,5 +1,5 @@
 // Captures full-page screenshots of every page at every viewport into reports/screenshots/ (evidence, not assertions).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const fs = require('fs');
 const { PAGES, VIEWPORTS, open } = require('../support/helpers');
 

@@ -1,5 +1,5 @@
 // Responsive layout: overflow, overlap and spacing checks at mobile / tablet / desktop / Full HD / 4K.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const { PAGES, APP_PAGES, VIEWPORTS, open } = require('../support/helpers');
 
 for (const [vpName, size] of Object.entries(VIEWPORTS)) {

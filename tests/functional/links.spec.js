@@ -1,5 +1,5 @@
 // Broken-link detection: internal links resolve, anchors exist, placeholders are intercepted, nothing points off-site.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const { PAGES, open } = require('../support/helpers');
 
 for (const p of PAGES) {

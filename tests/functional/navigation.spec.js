@@ -1,5 +1,5 @@
 // Menus, buttons and in-page navigation across the three pages.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 const { open } = require('../support/helpers');
 
 test('entry → dashboard → statement → dashboard → exit round trip', async ({ page }) => {

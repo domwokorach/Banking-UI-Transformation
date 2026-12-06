@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 478" width="500" height="478" role="img" aria-label="Meridian Bank mark (fictional demonstration brand)">
   <rect width="500" height="478" fill="#fff"/>
-  <g transform="translate(70 59) scale(6.7)">
-    <path d="M10 44V14l18 18 18-18v30" fill="none" stroke="#016A4D" stroke-width="5" stroke-linejoin="miter"/>
-    <path d="M6 44h44" stroke="#7FAC30" stroke-width="4"/>
+  <g fill="none" stroke-linecap="round" stroke-width="22">
+    <circle cx="250" cy="239" r="150" stroke="#026142"/>
+    <ellipse cx="250" cy="239" rx="63" ry="150" stroke="#026142"/>
+    <path d="M100 239H400" stroke="#026142"/>
+    <path d="M250 89V389" stroke="#7FAC30"/>
   </g>
 </svg>

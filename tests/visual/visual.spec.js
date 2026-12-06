@@ -1,5 +1,5 @@
 // Visual regression: pixel snapshots of each page at three viewports (baselines created with --update-snapshots).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/fixtures');
 
 const VIEWPORTS = { mobile: { width: 375, height: 800 }, tablet: { width: 820, height: 1000 }, desktop: { width: 1280, height: 900 } };
 const PAGES = [
