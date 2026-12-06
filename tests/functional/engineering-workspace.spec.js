@@ -194,9 +194,15 @@ test.describe('banking preview', () => {
     await bar.press('Enter');
     await expect(bar).toHaveValue(/statement\.html$/);
 
+    await bar.evaluate((el) => {
+      window.__sawInvalid = false;
+      new MutationObserver(() => {
+        if (el.classList.contains('is-invalid')) window.__sawInvalid = true;
+      }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
     await bar.fill('https://evil.example/phish.html');
     await bar.press('Enter');
-    await expect(bar).toHaveClass(/is-invalid/);
+    await expect.poll(() => page.evaluate(() => window.__sawInvalid)).toBe(true);
     await expect(bar).toHaveValue(/statement\.html$/);
     await expect(bar).not.toHaveClass(/is-invalid/);
 
