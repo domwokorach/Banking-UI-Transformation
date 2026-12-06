@@ -1,0 +1,35 @@
+{
+  "name": "banking-ui-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fictional internet banking UI demonstration (static HTML/CSS/JS). Dev dependencies are for testing only.",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "playwright test",
+    "test:update": "playwright test visual --update-snapshots",
+    "compare": "node tools/compare.js",
+    "prerender": "node tools/prerender.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@fontsource/source-sans-3": "5.2.5",
+    "@playwright/test": "1.65.2",
+    "pixelmatch": "6.0.0",
+    "pngjs": "7.0.0",
+    "vite": "^8.4.1"
+  },
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2",
+    "playwright-core": "^1.65.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

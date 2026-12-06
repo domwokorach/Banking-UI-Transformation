@@ -1,0 +1,57 @@
+{
+  "customer": { "name": "Username", "initials": "U", "note": "Fictional customer" },
+  "accounts": [
+    {
+      "id": "classic", "type": "current", "name": "Classic account",
+      "balance": 830.00, "available": 768.00,
+      "latest": { "when": "2 hours ago", "description": "Marks & Spencer, Moorgate", "amount": -12.11 },
+      "notice": { "tone": "promo", "html": "<strong>Join Club Meridian</strong> and earn interest on your current account balance" },
+      "actions": [
+        { "label": "View statement", "action": "statement" },
+        { "label": "Make a payment", "action": "payment" },
+        { "label": "Make a transfer", "action": "transfer" }
+      ],
+      "more": [
+        { "label": "Set up a standing order", "action": "info" },
+        { "label": "Order paper statements", "action": "info" },
+        { "label": "Manage overdraft", "action": "info" }
+      ]
+    },
+    {
+      "id": "esaver", "type": "savings", "name": "eSaver",
+      "balance": 2131.15, "available": null,
+      "latest": { "when": "7 days ago", "description": "Deposit from current account", "amount": 150.00 },
+      "notice": null,
+      "actions": [
+        { "label": "View statement", "action": "statement" },
+        { "label": "Make a transfer", "action": "transfer" },
+        { "label": "Debit card deposit", "action": "info" }
+      ],
+      "more": [
+        { "label": "View interest rate", "action": "info" },
+        { "label": "Open another saver", "action": "info" }
+      ]
+    },
+    {
+      "id": "platinum", "type": "credit", "name": "Platinum credit card",
+      "balance": -831.15, "available": 1168.75,
+      "latest": { "when": "Yesterday", "description": "Shell, Redbourn", "amount": -45.00 },
+      "notice": { "tone": "warning", "html": "<strong>Payment due tomorrow.</strong> Minimum amount £50.00." },
+      "actions": [
+        { "label": "Recent transactions", "action": "statement" },
+        { "label": "View statement", "action": "statement" },
+        { "label": "Pay credit card", "action": "payment" }
+      ],
+      "more": [
+        { "label": "Report a lost card", "action": "info" },
+        { "label": "Increase credit limit", "action": "info" }
+      ]
+    }
+  ],
+  "sidebar": [
+    { "id": "offers", "icon": "bag", "title": "Everyday offers", "lead": "You earned", "value": "£12.36", "trail": "last month", "extra": "Offers are fictional. Cashback shown is synthetic demonstration data." },
+    { "id": "travel", "icon": "globe", "title": "Travel flags", "lead": "You have no trips planned", "value": null, "trail": null, "extra": "Add a trip to tell the bank where you will be spending. No real notification is sent." },
+    { "id": "money", "icon": "pie", "title": "Money manager", "lead": "You have spent a total of", "value": "£2,275.73", "trail": "this month", "extra": "You have overspent on groceries by £50.78. Your weekend break saving is on track." },
+    { "id": "change", "icon": "coin", "title": "Save the change", "lead": "You saved", "value": "£7.34", "trail": "this month", "extra": "Purchases are rounded up to the next pound and moved to your eSaver in this demonstration." }
+  ]
+}

@@ -1,0 +1,769 @@
+{
+  "accounts": {
+    "classic": {
+      "upcoming": [
+        {
+          "id": "u1",
+          "date": "2026-12-08",
+          "description": "Harbour Coffee Roasters, Cambridge",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 29.99,
+          "detail": "Direct debit, monthly coffee subscription."
+        },
+        {
+          "id": "u2",
+          "date": "2026-12-09",
+          "description": "Northgate Grocers, Dean Street",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 14.89,
+          "detail": "Direct debit, weekly grocery box."
+        },
+        {
+          "id": "u3",
+          "date": "2026-12-10",
+          "description": "Arden & Sons Watchmakers",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 19.95,
+          "detail": "Direct debit, watch service plan."
+        }
+      ],
+      "previous": [
+        {
+          "id": "p1",
+          "date": "2026-12-05",
+          "description": "Orchard Electronics, Covent Garden",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 299.99,
+          "balance": 830,
+          "detail": "Debit card purchase, Orchard Electronics."
+        },
+        {
+          "id": "p2",
+          "date": "2026-12-04",
+          "description": "Northgate Grocers, Dean Street",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 14.89,
+          "balance": 1129.99,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p3",
+          "date": "2026-12-03",
+          "description": "Eat Well Cafe, Oxford St",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 3.68,
+          "balance": 1144.88,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p4",
+          "date": "2026-12-01",
+          "description": "Meridian Group Personal Loan",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 109.1,
+          "balance": 1148.56,
+          "detail": "Direct debit, loan repayment ref ML-0042."
+        },
+        {
+          "id": "p5",
+          "date": "2026-11-30",
+          "description": "Razorfin Group Ltd",
+          "type": "CR",
+          "moneyIn": 595.18,
+          "moneyOut": null,
+          "balance": 1257.66,
+          "detail": "Salary credit, Razorfin Group Ltd."
+        },
+        {
+          "id": "p6",
+          "date": "2026-11-29",
+          "description": "Britannia Gas PLC",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 248.19,
+          "balance": 662.48,
+          "detail": "Direct debit, gas and electricity."
+        },
+        {
+          "id": "p7",
+          "date": "2026-11-27",
+          "description": "E-On Energy Ltd",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 89.48,
+          "balance": 910.67,
+          "detail": "Direct debit, energy."
+        },
+        {
+          "id": "p8",
+          "date": "2026-11-26",
+          "description": "Hotel Chocolat, Oxford St",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 14.15,
+          "balance": 1000.15,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p9",
+          "date": "2026-11-25",
+          "description": "EE & T-Mobile",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 19.95,
+          "balance": 1014.3,
+          "detail": "Direct debit, mobile contract."
+        },
+        {
+          "id": "p10",
+          "date": "2026-11-23",
+          "description": "Meridian Group Mortgage",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 845.38,
+          "balance": 1034.25,
+          "detail": "Direct debit, mortgage payment."
+        },
+        {
+          "id": "p11",
+          "date": "2026-11-22",
+          "description": "Razorfin Group Ltd",
+          "type": "CR",
+          "moneyIn": 1028.18,
+          "moneyOut": null,
+          "balance": 1879.63,
+          "detail": "Salary credit, Razorfin Group Ltd."
+        },
+        {
+          "id": "p12",
+          "date": "2026-11-21",
+          "description": "BT Ltd",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 248.19,
+          "balance": 851.45,
+          "detail": "Direct debit, broadband and landline."
+        },
+        {
+          "id": "p13",
+          "date": "2026-11-19",
+          "description": "Corner Bakery, Moorgate",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 4.2,
+          "balance": 1099.64,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p14",
+          "date": "2026-11-18",
+          "description": "Green Line Rail",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 62.4,
+          "balance": 1103.84,
+          "detail": "Debit card purchase, season ticket."
+        },
+        {
+          "id": "p15",
+          "date": "2026-11-17",
+          "description": "Transfer from eSaver",
+          "type": "CR",
+          "moneyIn": 150,
+          "moneyOut": null,
+          "balance": 1166.24,
+          "detail": "Internal transfer from eSaver."
+        },
+        {
+          "id": "p16",
+          "date": "2026-11-15",
+          "description": "Pinewood Pharmacy",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 11.35,
+          "balance": 1016.24,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p17",
+          "date": "2026-11-14",
+          "description": "Streamly Video",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 9.99,
+          "balance": 1027.59,
+          "detail": "Direct debit, streaming subscription."
+        },
+        {
+          "id": "p18",
+          "date": "2026-11-13",
+          "description": "Fitzroy Leisure Club",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 34,
+          "balance": 1037.58,
+          "detail": "Direct debit, gym membership."
+        },
+        {
+          "id": "p19",
+          "date": "2026-11-11",
+          "description": "Marks Lane Market",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 27.82,
+          "balance": 1071.58,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p20",
+          "date": "2026-11-10",
+          "description": "Cash withdrawal, Bishopsgate",
+          "type": "CPT",
+          "moneyIn": null,
+          "moneyOut": 50,
+          "balance": 1099.4,
+          "detail": "Cash machine withdrawal."
+        },
+        {
+          "id": "p21",
+          "date": "2026-11-09",
+          "description": "Thames Water Services",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 41.6,
+          "balance": 1149.4,
+          "detail": "Direct debit, water."
+        },
+        {
+          "id": "p22",
+          "date": "2026-11-07",
+          "description": "Razorfin Group Ltd",
+          "type": "CR",
+          "moneyIn": 1028.18,
+          "moneyOut": null,
+          "balance": 1191,
+          "detail": "Salary credit, Razorfin Group Ltd."
+        },
+        {
+          "id": "p23",
+          "date": "2026-11-06",
+          "description": "Bluebird Books",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 18.99,
+          "balance": 162.82,
+          "detail": "Debit card purchase."
+        },
+        {
+          "id": "p24",
+          "date": "2026-11-05",
+          "description": "Council Tax, Borough of Elm",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 132,
+          "balance": 181.81,
+          "detail": "Direct debit, council tax."
+        },
+        {
+          "id": "p25",
+          "date": "2026-11-03",
+          "description": "Sunrise Garage, Redbourn",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 45,
+          "balance": 313.81,
+          "detail": "Debit card purchase, fuel."
+        },
+        {
+          "id": "p26",
+          "date": "2026-11-02",
+          "description": "Corner Bakery, Moorgate",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 3.9,
+          "balance": 358.81,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p27",
+          "date": "2026-11-01",
+          "description": "Phoenix Insurance",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 22.45,
+          "balance": 362.71,
+          "detail": "Direct debit, contents insurance."
+        },
+        {
+          "id": "p28",
+          "date": "2026-10-30",
+          "description": "Transfer to eSaver",
+          "type": "TFR",
+          "moneyIn": null,
+          "moneyOut": 200,
+          "balance": 385.16,
+          "detail": "Internal transfer to eSaver."
+        },
+        {
+          "id": "p29",
+          "date": "2026-10-29",
+          "description": "Razorfin Group Ltd",
+          "type": "CR",
+          "moneyIn": 1028.18,
+          "moneyOut": null,
+          "balance": 585.16,
+          "detail": "Salary credit, Razorfin Group Ltd."
+        },
+        {
+          "id": "p30",
+          "date": "2026-10-28",
+          "description": "Eat Well Cafe, Oxford St",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 7.45,
+          "balance": -443.02,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p31",
+          "date": "2026-10-26",
+          "description": "Orchard Electronics, Covent Garden",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 79,
+          "balance": -435.57,
+          "detail": "Debit card purchase."
+        },
+        {
+          "id": "p32",
+          "date": "2026-10-25",
+          "description": "Pinewood Pharmacy",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 6.8,
+          "balance": -356.57,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p33",
+          "date": "2026-10-24",
+          "description": "Harbour Coffee Roasters, Cambridge",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 29.99,
+          "balance": -349.77,
+          "detail": "Direct debit, monthly coffee subscription."
+        },
+        {
+          "id": "p34",
+          "date": "2026-10-22",
+          "description": "Britannia Gas PLC",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 248.19,
+          "balance": -319.78,
+          "detail": "Direct debit, gas and electricity."
+        },
+        {
+          "id": "p35",
+          "date": "2026-10-21",
+          "description": "Marks Lane Market",
+          "type": ")))",
+          "moneyIn": null,
+          "moneyOut": 31.12,
+          "balance": -71.59,
+          "detail": "Contactless payment."
+        },
+        {
+          "id": "p36",
+          "date": "2026-10-20",
+          "description": "Meridian Group Personal Loan",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 109.1,
+          "balance": -40.47,
+          "detail": "Direct debit, loan repayment ref ML-0042."
+        },
+        {
+          "id": "p37",
+          "date": "2026-10-18",
+          "description": "Razorfin Group Ltd",
+          "type": "CR",
+          "moneyIn": 1028.18,
+          "moneyOut": null,
+          "balance": 68.63,
+          "detail": "Salary credit, Razorfin Group Ltd."
+        },
+        {
+          "id": "p38",
+          "date": "2026-10-17",
+          "description": "Fitzroy Leisure Club",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 34,
+          "balance": -959.55,
+          "detail": "Direct debit, gym membership."
+        },
+        {
+          "id": "p39",
+          "date": "2026-10-16",
+          "description": "Streamly Video",
+          "type": "DD",
+          "moneyIn": null,
+          "moneyOut": 9.99,
+          "balance": -925.55,
+          "detail": "Direct debit, streaming subscription."
+        },
+        {
+          "id": "p40",
+          "date": "2026-10-14",
+          "description": "Bluebird Books",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 12.5,
+          "balance": -915.56,
+          "detail": "Debit card purchase."
+        }
+      ],
+      "directDebits": [
+        {
+          "payee": "Harbour Coffee Roasters",
+          "reference": "HCR-1180",
+          "amount": 29.99,
+          "frequency": "Monthly",
+          "next": "2026-12-08",
+          "kind": "Direct debit"
+        },
+        {
+          "payee": "Northgate Grocers",
+          "reference": "NG-2231",
+          "amount": 14.89,
+          "frequency": "Weekly",
+          "next": "2026-12-09",
+          "kind": "Direct debit"
+        },
+        {
+          "payee": "Arden & Sons Watchmakers",
+          "reference": "ASW-77",
+          "amount": 19.95,
+          "frequency": "Monthly",
+          "next": "2026-12-10",
+          "kind": "Direct debit"
+        },
+        {
+          "payee": "Meridian Group Mortgage",
+          "reference": "MGM-9034",
+          "amount": 845.38,
+          "frequency": "Monthly",
+          "next": "2027-01-01",
+          "kind": "Standing order"
+        },
+        {
+          "payee": "Transfer to eSaver",
+          "reference": "SAVE-01",
+          "amount": 200,
+          "frequency": "Monthly",
+          "next": "2026-12-28",
+          "kind": "Standing order"
+        }
+      ]
+    },
+    "esaver": {
+      "upcoming": [
+        {
+          "id": "u1",
+          "date": "2026-12-28",
+          "description": "Deposit from current account",
+          "type": "TFR",
+          "moneyIn": 200,
+          "moneyOut": null,
+          "detail": "Standing order from Classic account."
+        }
+      ],
+      "previous": [
+        {
+          "id": "p1",
+          "date": "2026-11-29",
+          "description": "Deposit from current account",
+          "type": "TFR",
+          "moneyIn": 150,
+          "moneyOut": null,
+          "balance": 2131.15,
+          "detail": "Internal transfer from Classic account."
+        },
+        {
+          "id": "p2",
+          "date": "2026-11-22",
+          "description": "Interest paid",
+          "type": "INT",
+          "moneyIn": 3.41,
+          "moneyOut": null,
+          "balance": 1981.15,
+          "detail": "Monthly interest, 2.10% AER variable."
+        },
+        {
+          "id": "p3",
+          "date": "2026-11-17",
+          "description": "Save the change",
+          "type": "TFR",
+          "moneyIn": 7.34,
+          "moneyOut": null,
+          "balance": 1977.74,
+          "detail": "Round-up savings from card purchases."
+        },
+        {
+          "id": "p4",
+          "date": "2026-11-08",
+          "description": "Deposit from current account",
+          "type": "TFR",
+          "moneyIn": 200,
+          "moneyOut": null,
+          "balance": 1970.4,
+          "detail": "Internal transfer from Classic account."
+        },
+        {
+          "id": "p5",
+          "date": "2026-11-01",
+          "description": "Withdrawal to current account",
+          "type": "TFR",
+          "moneyIn": null,
+          "moneyOut": 120,
+          "balance": 1770.4,
+          "detail": "Internal transfer to Classic account."
+        },
+        {
+          "id": "p6",
+          "date": "2026-10-27",
+          "description": "Interest paid",
+          "type": "INT",
+          "moneyIn": 3.12,
+          "moneyOut": null,
+          "balance": 1890.4,
+          "detail": "Monthly interest, 2.10% AER variable."
+        },
+        {
+          "id": "p7",
+          "date": "2026-10-18",
+          "description": "Deposit from current account",
+          "type": "TFR",
+          "moneyIn": 200,
+          "moneyOut": null,
+          "balance": 1887.28,
+          "detail": "Internal transfer from Classic account."
+        },
+        {
+          "id": "p8",
+          "date": "2026-10-11",
+          "description": "Save the change",
+          "type": "TFR",
+          "moneyIn": 6.88,
+          "moneyOut": null,
+          "balance": 1687.28,
+          "detail": "Round-up savings from card purchases."
+        },
+        {
+          "id": "p9",
+          "date": "2026-10-06",
+          "description": "Deposit from current account",
+          "type": "TFR",
+          "moneyIn": 200,
+          "moneyOut": null,
+          "balance": 1680.4,
+          "detail": "Internal transfer from Classic account."
+        },
+        {
+          "id": "p10",
+          "date": "2026-09-27",
+          "description": "Interest paid",
+          "type": "INT",
+          "moneyIn": 2.95,
+          "moneyOut": null,
+          "balance": 1480.4,
+          "detail": "Monthly interest, 2.10% AER variable."
+        },
+        {
+          "id": "p11",
+          "date": "2026-09-20",
+          "description": "Deposit from current account",
+          "type": "TFR",
+          "moneyIn": 150,
+          "moneyOut": null,
+          "balance": 1477.45,
+          "detail": "Internal transfer from Classic account."
+        },
+        {
+          "id": "p12",
+          "date": "2026-09-15",
+          "description": "Save the change",
+          "type": "TFR",
+          "moneyIn": 5.2,
+          "moneyOut": null,
+          "balance": 1327.45,
+          "detail": "Round-up savings from card purchases."
+        }
+      ],
+      "directDebits": [
+        {
+          "payee": "Transfer from Classic account",
+          "reference": "SAVE-01",
+          "amount": 200,
+          "frequency": "Monthly",
+          "next": "2026-12-28",
+          "kind": "Standing order"
+        }
+      ]
+    },
+    "platinum": {
+      "upcoming": [
+        {
+          "id": "u1",
+          "date": "2026-12-07",
+          "description": "Minimum payment due",
+          "type": "DD",
+          "moneyIn": 50,
+          "moneyOut": null,
+          "detail": "Direct debit of the minimum amount due."
+        }
+      ],
+      "previous": [
+        {
+          "id": "p1",
+          "date": "2026-12-05",
+          "description": "Shell, Redbourn",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 45,
+          "balance": -831.15,
+          "detail": "Card purchase, fuel."
+        },
+        {
+          "id": "p2",
+          "date": "2026-12-04",
+          "description": "Brookfield Garden Centre",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 62.3,
+          "balance": -786.15,
+          "detail": "Card purchase."
+        },
+        {
+          "id": "p3",
+          "date": "2026-12-02",
+          "description": "Payment received, thank you",
+          "type": "CR",
+          "moneyIn": 300,
+          "moneyOut": null,
+          "balance": -723.85,
+          "detail": "Payment by direct debit."
+        },
+        {
+          "id": "p4",
+          "date": "2026-11-29",
+          "description": "Skyline Airways",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 214.8,
+          "balance": -1023.85,
+          "detail": "Card purchase, flights."
+        },
+        {
+          "id": "p5",
+          "date": "2026-11-28",
+          "description": "Northgate Grocers, Dean Street",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 38.45,
+          "balance": -809.05,
+          "detail": "Card purchase."
+        },
+        {
+          "id": "p6",
+          "date": "2026-11-26",
+          "description": "Luna Restaurant, Soho",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 71.2,
+          "balance": -770.6,
+          "detail": "Card purchase."
+        },
+        {
+          "id": "p7",
+          "date": "2026-11-23",
+          "description": "Streamly Video",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 9.99,
+          "balance": -699.4,
+          "detail": "Card purchase, subscription."
+        },
+        {
+          "id": "p8",
+          "date": "2026-11-22",
+          "description": "Payment received, thank you",
+          "type": "CR",
+          "moneyIn": 250,
+          "moneyOut": null,
+          "balance": -689.41,
+          "detail": "Payment by direct debit."
+        },
+        {
+          "id": "p9",
+          "date": "2026-11-20",
+          "description": "Orchard Electronics, Covent Garden",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 159,
+          "balance": -939.41,
+          "detail": "Card purchase."
+        },
+        {
+          "id": "p10",
+          "date": "2026-11-17",
+          "description": "Pinewood Pharmacy",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 14.62,
+          "balance": -780.41,
+          "detail": "Card purchase."
+        },
+        {
+          "id": "p11",
+          "date": "2026-11-16",
+          "description": "Green Line Rail",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 62.4,
+          "balance": -765.79,
+          "detail": "Card purchase."
+        },
+        {
+          "id": "p12",
+          "date": "2026-11-14",
+          "description": "Bluebird Books",
+          "type": "DR",
+          "moneyIn": null,
+          "moneyOut": 23.98,
+          "balance": -703.39,
+          "detail": "Card purchase."
+        }
+      ],
+      "directDebits": [
+        {
+          "payee": "Platinum card repayment",
+          "reference": "PLAT-DD",
+          "amount": 50,
+          "frequency": "Monthly",
+          "next": "2026-12-07",
+          "kind": "Direct debit"
+        }
+      ]
+    }
+  }
+}

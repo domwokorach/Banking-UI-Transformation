@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 8.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M5 15.5l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+  <symbol id="i-caret-down" viewBox="0 0 24 24"><path d="M5 9h14l-7 8z" fill="currentColor"/></symbol>
+  <symbol id="i-caret-right" viewBox="0 0 24 24"><path d="M9 5v14l8-7z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14.8 14.8L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5h20v2.2l-10 6.6L2 7.2zM2 9.8l10 6.6 10-6.6V19H2z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 10.5v7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="6.8" r="1.6" fill="#fff"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3 12h18" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4.5" y="10.5" width="15" height="11" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 8V6.5a4 4 0 0 1 8 0V8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="8" width="16" height="13" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 9.5c3 1.5 4.5 1 6-1s4-2 5-.5-1 3-2.5 3.5-1.5 3-.5 4.5M21 13c-2-.5-3.5 1-4 3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#02402B" stroke-width="4"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="8" fill="currentColor"/><path d="M5 12c2 3 5 4 8 3.5" stroke="#02402B" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="i-isa" viewBox="0 0 64 64"><path d="M8 18h8v6h40v34H8z" fill="currentColor"/><text x="32" y="51" text-anchor="middle" font-family="Source Sans 3, Arial, sans-serif" font-weight="700" font-size="26" fill="#02402B">ISA</text></symbol>
+  <symbol id="i-coins-plus" viewBox="0 0 64 64"><g fill="currentColor"><ellipse cx="26" cy="22" rx="16" ry="6"/><path d="M10 27c0 3.3 7.2 6 16 6s16-2.700 16-6v5c0 3.300-7.200 6-16 6s-16-2.700-16-6zM10 37c0 3.300 7.200 6 16 6s16-2.700 16-6v5c0 3.300-7.200 6-16 6s-16-2.700-16-6zM10 47c0 3.300 7.200 6 16 6s16-2.700 16-6v5c0 3.300-7.200 6-16 6s-16-2.700-16-6z"/><path d="M51 5h4v8h8v4h-8v8h-4v-8h-8v-4h8z"/></g></symbol>
+  <symbol id="i-coins" viewBox="0 0 64 64"><g fill="currentColor"><ellipse cx="32" cy="16" rx="16" ry="6"/><path d="M16 21c0 3.300 7.200 6 16 6s16-2.700 16-6v5c0 3.300-7.200 6-16 6s-16-2.700-16-6zM16 31c0 3.300 7.200 6 16 6s16-2.700 16-6v5c0 3.300-7.200 6-16 6s-16-2.700-16-6zM16 41c0 3.300 7.200 6 16 6s16-2.700 16-6v5c0 3.300-7.200 6-16 6s-16-2.700-16-6zM16 51c0 3.300 7.200 6 16 6s16-2.700 16-6v3c0 3.300-7.200 6-16 6s-16-2.700-16-6z"/></g></symbol>
+  <symbol id="i-umbrella" viewBox="0 0 64 64"><path d="M4 30C4 14 17 5 32 5s28 9 28 25c-4-5-8-5-10.700-2-2.700-3-7.300-3-9.300 0-2-3-6.700-3-9.300 0-2-3-6.700-3-9.300 0C9.700 25 7 26 4 30z" fill="currentColor"/><path d="M32 30v22a6 6 0 0 1-12 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>

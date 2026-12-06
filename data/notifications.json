@@ -1,0 +1,9 @@
+{
+  "banner": {
+    "id": "overdraft-extension",
+    "message": "Welcome back Username, it looks like you're close to your overdraft limit of £1,500. Would you like to apply for an extension?",
+    "primary": { "label": "Apply now", "result": "Demo only: no overdraft application was made." },
+    "secondary": { "label": "No thanks" }
+  },
+  "messages": { "unread": 2 }
+}

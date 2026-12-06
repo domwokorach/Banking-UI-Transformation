@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account overview - Meridian Bank demo</title>
+  <meta name="description" content="Fictional account overview for the Meridian Bank demonstration. All data is synthetic.">
+  <link rel="icon" href="assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="top" data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div data-mount="header" data-active="accounts"><!--prerender-->
+  <header class="site-header">
+    <div class="site-header__top">
+      <div class="container">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu" data-menu-toggle=""><span class="nav-toggle__bar" aria-hidden="true"></span></button>
+        <a class="brand" href="/dashboard.html" aria-label="LLOYDS BANK, fictional demonstration brand: account overview">
+          <img class="brand__banner" src="/assets/images/lloyds-bank-green-horse-banner.png" alt="Lloyds Bank" width="2172" height="724">
+        </a>
+        <a class="brand-mobile" href="/dashboard.html" aria-label="Lloyds Bank: account overview">
+          <img class="brand-mobile__logo" src="/assets/images/logo-mobile.webp" alt="Lloyds Bank" width="500" height="478">
+        </a>
+        <span class="demo-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-flask"></use></svg><span>Demo<span class="demo-badge__long"> only</span></span></span>
+        <div class="site-header__tools">
+          <div class="dropdown" data-dropdown="">
+            <button class="header-tool header-tool--explore" type="button" aria-expanded="false" aria-controls="explore-menu" data-dropdown-toggle="">
+              <span class="header-tool__label">Explore Lloyds</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-caret-down"></use></svg><span class="visually-hidden header-tool__sr">Explore products menu</span>
+            </button>
+            <ul class="dropdown__menu" id="explore-menu" hidden="">
+              <li><a href="#" data-demo="Current accounts">Current accounts</a></li><li><a href="#" data-demo="Savings">Savings</a></li><li><a href="#" data-demo="Loans, credit cards &amp; mortgages">Loans, credit cards &amp; mortgages</a></li><li><a href="#" data-demo="Insurance">Insurance</a></li><li><a href="#" data-demo="Travel">Travel</a></li>
+            </ul>
+          </div>
+          <button class="header-tool" type="button" aria-expanded="false" aria-controls="search-panel" data-search-toggle="">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-search"></use></svg><span class="visually-hidden">Search the demonstration</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-panel" id="search-panel" hidden="">
+      <div class="container">
+        <form role="search" data-search-form="">
+          <label class="visually-hidden" for="demo-search">Search demonstration content</label>
+          <input id="demo-search" type="search" placeholder="Search pages and services, for example “statement”" autocomplete="off">
+          <button class="btn btn--accent" type="submit">Search</button>
+        </form>
+        <div class="search-panel__results" data-search-results="" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="site-header__nav">
+      <div class="container">
+        <p class="customer-name">Username</p>
+        <nav class="primary-nav" id="primary-nav" aria-label="Customer navigation"><ul><li><a href="#" data-demo="Your profile">Your profile</a></li><li><a href="dashboard.html" aria-current="page">Your accounts</a></li><li><a href="#" data-demo="Your add ons">Your add ons</a></li><li><a href="#" data-demo="Help &amp; support">Help &amp; support</a></li></ul></nav>
+        <div class="nav-overlay" data-nav-overlay=""></div>
+        <div class="header-actions">
+          <a class="messages-link" href="#" data-demo="Messages" aria-label="Messages, 2 unread"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-mail"></use></svg><span class="messages-link__count" data-unread="" aria-hidden="true">2</span></a>
+          <a class="exit-button" href="index.html" data-exit-demo=""><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-lock"></use></svg><span>Exit demonstration</span></a>
+        </div>
+      </div>
+    </div>
+  </header><!--/prerender--></div>
+  <div data-mount="banner"><!--prerender-->
+  <section class="banner" aria-labelledby="banner-message" data-banner="overdraft-extension">
+    <div class="container">
+      <p class="banner__message" id="banner-message">Welcome back Username, it looks like you're close to your overdraft limit of £1,500. Would you like to apply for an extension?</p>
+      <div class="banner__actions btn-group">
+        <button class="btn btn--small" type="button" data-banner-primary="">Apply now</button>
+        <button class="btn btn--small btn--secondary-light" type="button" data-banner-dismiss="">No thanks</button>
+      </div>
+      <button class="banner__dismiss" type="button" data-banner-dismiss=""><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-close"></use></svg><span class="visually-hidden">Dismiss notification</span></button>
+    </div>
+  </section><!--/prerender--></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container dashboard">
+      <div class="dashboard__main">
+        <h1 class="visually-hidden">Account overview</h1>
+        <section aria-labelledby="accounts-title">
+          <h2 class="visually-hidden" id="accounts-title">Your accounts</h2>
+          <div class="account-stack" id="account-stack" aria-live="polite"><!--prerender-->
+  <article class="account" data-account-id="classic" aria-labelledby="acc-classic-name">
+    <p class="account__notice account__notice--promo"><strong>Join Club Meridian</strong> and earn interest on your current account balance</p>
+    <div class="account__card">
+      <div class="account__summary">
+        <h3 class="account__name" id="acc-classic-name">Classic account</h3>
+        <p class="account__balance"><span class="visually-hidden">Balance </span>£830.00</p>
+        <p class="account__available">Available funds: <strong>£768.00</strong></p>
+        <p class="account__latest">
+          <span>Latest:</span> <strong>2 hours ago</strong> <span>Marks &amp; Spencer, Moorgate</span>
+          <span class="amount">-£12.11</span>
+        </p>
+      </div>
+      <ul class="account__actions">
+        <li><a class="account__action" href="statement.html?account=classic">View statement<span class="visually-hidden"> for classic</span></a></li><li><button class="account__action" type="button" data-action="payment" data-account="classic" data-label="Make a payment">Make a payment</button></li><li><button class="account__action" type="button" data-action="transfer" data-account="classic" data-label="Make a transfer">Make a transfer</button></li>
+        <li class="account__more-row">
+          <button class="account__more-btn" type="button" aria-expanded="false" aria-controls="more-classic" data-disclosure="">
+            <span class="account__more-label">Show more<span class="visually-hidden"> actions for Classic account</span></span>
+            <span class="account__more-caret"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-caret-down"></use></svg></span>
+          </button>
+        </li>
+      </ul>
+      <ul class="account__more" id="more-classic" hidden=""><li><button class="account__action" type="button" data-action="info" data-account="classic" data-label="Set up a standing order">Set up a standing order</button></li><li><button class="account__action" type="button" data-action="info" data-account="classic" data-label="Order paper statements">Order paper statements</button></li><li><button class="account__action" type="button" data-action="info" data-account="classic" data-label="Manage overdraft">Manage overdraft</button></li></ul>
+    </div>
+  </article>
+  <article class="account" data-account-id="esaver" aria-labelledby="acc-esaver-name">
+    
+    <div class="account__card">
+      <div class="account__summary">
+        <h3 class="account__name" id="acc-esaver-name">eSaver</h3>
+        <p class="account__balance"><span class="visually-hidden">Balance </span>£2,131.15</p>
+        
+        <p class="account__latest">
+          <span>Latest:</span> <strong>7 days ago</strong> <span>Deposit from current account</span>
+          <span class="amount">£150.00</span>
+        </p>
+      </div>
+      <ul class="account__actions">
+        <li><a class="account__action" href="statement.html?account=esaver">View statement<span class="visually-hidden"> for esaver</span></a></li><li><button class="account__action" type="button" data-action="transfer" data-account="esaver" data-label="Make a transfer">Make a transfer</button></li><li><button class="account__action" type="button" data-action="info" data-account="esaver" data-label="Debit card deposit">Debit card deposit</button></li>
+        <li class="account__more-row">
+          <button class="account__more-btn" type="button" aria-expanded="false" aria-controls="more-esaver" data-disclosure="">
+            <span class="account__more-label">Show more<span class="visually-hidden"> actions for eSaver</span></span>
+            <span class="account__more-caret"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-caret-down"></use></svg></span>
+          </button>
+        </li>
+      </ul>
+      <ul class="account__more" id="more-esaver" hidden=""><li><button class="account__action" type="button" data-action="info" data-account="esaver" data-label="View interest rate">View interest rate</button></li><li><button class="account__action" type="button" data-action="info" data-account="esaver" data-label="Open another saver">Open another saver</button></li></ul>
+    </div>
+  </article>
+  <article class="account" data-account-id="platinum" aria-labelledby="acc-platinum-name">
+    <p class="account__notice account__notice--warning"><strong>Payment due tomorrow.</strong> Minimum amount £50.00.</p>
+    <div class="account__card">
+      <div class="account__summary">
+        <h3 class="account__name" id="acc-platinum-name">Platinum credit card</h3>
+        <p class="account__balance"><span class="visually-hidden">Balance </span>-£831.15</p>
+        <p class="account__available">Available funds: <strong>£1,168.75</strong></p>
+        <p class="account__latest">
+          <span>Latest:</span> <strong>Yesterday</strong> <span>Shell, Redbourn</span>
+          <span class="amount">-£45.00</span>
+        </p>
+      </div>
+      <ul class="account__actions">
+        <li><a class="account__action" href="statement.html?account=platinum">Recent transactions<span class="visually-hidden"> for platinum</span></a></li><li><a class="account__action" href="statement.html?account=platinum">View statement<span class="visually-hidden"> for platinum</span></a></li><li><button class="account__action" type="button" data-action="payment" data-account="platinum" data-label="Pay credit card">Pay credit card</button></li>
+        <li class="account__more-row">
+          <button class="account__more-btn" type="button" aria-expanded="false" aria-controls="more-platinum" data-disclosure="">
+            <span class="account__more-label">Show more<span class="visually-hidden"> actions for Platinum credit card</span></span>
+            <span class="account__more-caret"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-caret-down"></use></svg></span>
+          </button>
+        </li>
+      </ul>
+      <ul class="account__more" id="more-platinum" hidden=""><li><button class="account__action" type="button" data-action="info" data-account="platinum" data-label="Report a lost card">Report a lost card</button></li><li><button class="account__action" type="button" data-action="info" data-account="platinum" data-label="Increase credit limit">Increase credit limit</button></li></ul>
+    </div>
+  </article><!--/prerender--></div>
+        </section>
+
+        <section class="promo" aria-labelledby="promo-title">
+          <h2 class="promo__title" id="promo-title">Club Meridian Exclusive</h2>
+          <p class="promo__subtitle">Exclusive 1.9% APR mortgage deal for Club Meridian customers</p>
+          <div class="promo__benefits-wrap">
+            <ul class="promo__benefits">
+              <li>No legal fees to pay</li>
+              <li>Apply online.</li>
+              <li>No valuation required</li>
+              <li>Don't need to talk to an expert.</li>
+              <li>Apply online, in branch or over the phone</li>
+              <li>Not looking to borrow more.</li>
+              <li>Same deals available no matter how you apply</li>
+              <li>Not changing term or repayment type.</li>
+              <li>Early repayment charges waived on existing deals</li>
+            </ul>
+          </div>
+          <div class="promo__cta"><a class="btn btn--accent btn--small" href="#" data-demo="Apply online now">Apply online now</a></div>
+          <p class="promo__fine visually-hidden">Fictional offer for demonstration only.</p>
+        </section>
+
+        <section class="launch-banner" aria-labelledby="launch-title">
+          <div>
+            <h2 class="launch-banner__title" id="launch-title">LIFT OFF</h2>
+            <p class="launch-banner__text">Whichever cash ISA you choose, it isn't rocket science to start saving tax free</p>
+          </div>
+          <a class="btn btn--small" href="#" data-demo="Find out more">Find out more</a>
+        </section>
+      </div>
+
+      <aside class="dashboard__sidebar" aria-label="Insights and offers">
+        <div class="sidebar" data-mount="sidebar"><!--prerender-->
+    <section class="sidebar-card" aria-labelledby="sc-offers-title">
+      <svg class="icon sidebar-card__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-bag"></use></svg>
+      <h2 class="sidebar-card__title" id="sc-offers-title">Everyday offers</h2>
+      <p class="sidebar-card__lead">You earned<span class="sidebar-card__value">£12.36</span>last month</p>
+      <p class="sidebar-card__extra" id="sc-offers-extra" hidden="">Offers are fictional. Cashback shown is synthetic demonstration data.</p>
+      <button class="sidebar-card__toggle" type="button" aria-expanded="false" aria-controls="sc-offers-extra" data-disclosure="">
+        <svg class="icon icon-plus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-plus"></use></svg><svg class="icon icon-minus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-minus"></use></svg><span class="visually-hidden">More about Everyday offers</span>
+      </button>
+    </section>
+    <section class="sidebar-card" aria-labelledby="sc-travel-title">
+      <svg class="icon sidebar-card__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-globe"></use></svg>
+      <h2 class="sidebar-card__title" id="sc-travel-title">Travel flags</h2>
+      <p class="sidebar-card__lead">You have no trips planned</p>
+      <p class="sidebar-card__extra" id="sc-travel-extra" hidden="">Add a trip to tell the bank where you will be spending. No real notification is sent.</p>
+      <button class="sidebar-card__toggle" type="button" aria-expanded="false" aria-controls="sc-travel-extra" data-disclosure="">
+        <svg class="icon icon-plus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-plus"></use></svg><svg class="icon icon-minus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-minus"></use></svg><span class="visually-hidden">More about Travel flags</span>
+      </button>
+    </section>
+    <section class="sidebar-card" aria-labelledby="sc-money-title">
+      <svg class="icon sidebar-card__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-pie"></use></svg>
+      <h2 class="sidebar-card__title" id="sc-money-title">Money manager</h2>
+      <p class="sidebar-card__lead">You have spent a total of<span class="sidebar-card__value">£2,275.73</span>this month</p>
+      <p class="sidebar-card__extra" id="sc-money-extra" hidden="">You have overspent on groceries by £50.78. Your weekend break saving is on track.</p>
+      <button class="sidebar-card__toggle" type="button" aria-expanded="false" aria-controls="sc-money-extra" data-disclosure="">
+        <svg class="icon icon-plus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-plus"></use></svg><svg class="icon icon-minus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-minus"></use></svg><span class="visually-hidden">More about Money manager</span>
+      </button>
+    </section>
+    <section class="sidebar-card" aria-labelledby="sc-change-title">
+      <svg class="icon sidebar-card__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-coin"></use></svg>
+      <h2 class="sidebar-card__title" id="sc-change-title">Save the change</h2>
+      <p class="sidebar-card__lead">You saved<span class="sidebar-card__value">£7.34</span>this month</p>
+      <p class="sidebar-card__extra" id="sc-change-extra" hidden="">Purchases are rounded up to the next pound and moved to your eSaver in this demonstration.</p>
+      <button class="sidebar-card__toggle" type="button" aria-expanded="false" aria-controls="sc-change-extra" data-disclosure="">
+        <svg class="icon icon-plus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-plus"></use></svg><svg class="icon icon-minus" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-minus"></use></svg><span class="visually-hidden">More about Save the change</span>
+      </button>
+    </section><!--/prerender--></div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="products" data-mount="products" aria-label="Products and services"><!--prerender-->
+  <div class="container">
+    <h2 class="visually-hidden">Products and services</h2>
+    <div class="products__grid">
+      
+      <section class="products__col" aria-labelledby="prod-saving">
+        <h3 class="products__heading" id="prod-saving">Saving</h3>
+        <div class="products__tile">
+          <svg class="icon products__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-isa"></use></svg>
+          <p class="products__title">Cash ISA Saver</p>
+          <p class="products__text">1.50% tax free/AER variable on balances of £20,000 or more. This rate includes a fixed introductory bonus of 1.00% for the first 12 months from account opening. Fictional rates for demonstration.</p>
+        </div>
+        <ul class="link-list"><li><a href="#" data-demo="Cash ISAs"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Cash ISAs</span></a></li><li><a href="#" data-demo="Instant Access Accounts"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Instant Access Accounts</span></a></li><li><a href="#" data-demo="Fixed Term Accounts"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Fixed Term Accounts</span></a></li></ul>
+      </section>
+      <section class="products__col" aria-labelledby="prod-borrowing">
+        <h3 class="products__heading" id="prod-borrowing">Borrowing</h3>
+        <div class="products__tile">
+          <svg class="icon products__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-coins-plus"></use></svg>
+          <p class="products__title">Flexible Loan</p>
+          <p class="products__text">Manage your money with a wide range of borrowing options. Choose to borrow between £1,000 and £25,000 over 1 to 7 years.</p>
+        </div>
+        <ul class="link-list"><li><a href="#" data-demo="Loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Loans</span></a></li><li><a href="#" data-demo="Credit Cards"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Credit Cards</span></a></li><li><a href="#" data-demo="Mortgages"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Mortgages</span></a></li><li><a href="#" data-demo="Overdraft"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Overdraft</span></a></li></ul>
+      </section>
+      <section class="products__col" aria-labelledby="prod-daytoday">
+        <h3 class="products__heading" id="prod-daytoday">Day to day</h3>
+        <div class="products__tile">
+          <svg class="icon products__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-coins"></use></svg>
+          <p class="products__title">Club Meridian</p>
+          <p class="products__text">As long as you pay £1,500 or more into your account each calendar month, we will waive the £5 Club Meridian monthly fee. If in any month you do not pay in this amount, you will need to pay the fee.</p>
+        </div>
+        <ul class="link-list"><li><a href="#" data-demo="Current Account"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Current Account</span></a></li><li><a href="#" data-demo="Upgrade Current Account"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Upgrade Current Account</span></a></li><li><a href="#" data-demo="Switch to us"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Switch to us</span></a></li><li><a href="#" data-demo="Financial Advice"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Financial Advice</span></a></li></ul>
+      </section>
+      <section class="products__col" aria-labelledby="prod-insurance">
+        <h3 class="products__heading" id="prod-insurance">Insurance</h3>
+        <div class="products__tile">
+          <svg class="icon products__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-umbrella"></use></svg>
+          <p class="products__title">Home Insurance</p>
+          <p class="products__text">Exclusive 10% discount off the standard online price when you get a quote and buy through Internet Banking. Excludes Home Emergency and Legal Expenses Cover.</p>
+        </div>
+        <ul class="link-list"><li><a href="#" data-demo="Home Insurance"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Home Insurance</span></a></li><li><a href="#" data-demo="Car Insurance"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Car Insurance</span></a></li><li><a href="#" data-demo="Travel Insurance"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Travel Insurance</span></a></li></ul>
+      </section>
+    </div>
+  </div><!--/prerender--></section>
+  <div data-mount="footer"><!--prerender-->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        
+        <div class="footer-col">
+          <h2 class="footer-col__title"><button class="footer-col__toggle" type="button" aria-expanded="true" aria-controls="footer-list-0" data-footer-toggle="" disabled=""><span>Common tasks</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-down"></use></svg></button></h2>
+          <ul class="link-list footer-col__list" id="footer-list-0">
+            <li><a href="#" data-demo="Make a payment"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Make a payment</span></a></li><li><a href="#" data-demo="Make a transfer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Make a transfer</span></a></li><li><a href="#" data-demo="Make a P2P payment"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Make a P2P payment</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-col__title"><button class="footer-col__toggle" type="button" aria-expanded="true" aria-controls="footer-list-1" data-footer-toggle="" disabled=""><span>Accounts &amp; add ons</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-down"></use></svg></button></h2>
+          <ul class="link-list footer-col__list" id="footer-list-1">
+            <li><a href="#" data-demo="Save the change"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Save the change</span></a></li><li><a href="#" data-demo="Money Manager"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Money Manager</span></a></li><li><a href="#" data-demo="Everyday offers"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Everyday offers</span></a></li><li><a href="#" data-demo="Bill manager"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Bill manager</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-col__title"><button class="footer-col__toggle" type="button" aria-expanded="true" aria-controls="footer-list-2" data-footer-toggle="" disabled=""><span>Products &amp; services</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-down"></use></svg></button></h2>
+          <ul class="link-list footer-col__list" id="footer-list-2">
+            <li><a href="#" data-demo="Current accounts"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Current accounts</span></a></li><li><a href="#" data-demo="Savings"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Savings</span></a></li><li><a href="#" data-demo="Loans, credit cards &amp; mortgages"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Loans, credit cards &amp; mortgages</span></a></li><li><a href="#" data-demo="Investments"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Investments</span></a></li><li><a href="#" data-demo="Insurance"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Insurance</span></a></li><li><a href="#" data-demo="Travel"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Travel</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-col__title"><button class="footer-col__toggle" type="button" aria-expanded="true" aria-controls="footer-list-3" data-footer-toggle="" disabled=""><span>Help &amp; support</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-down"></use></svg></button></h2>
+          <ul class="link-list footer-col__list" id="footer-list-3">
+            <li><a href="#" data-demo="Report lost or stolen cards"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Report lost or stolen cards</span></a></li><li><a href="#" data-demo="Show me how to…"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Show me how to…</span></a></li><li><a href="#" data-demo="FAQs"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>FAQs</span></a></li><li><a href="#" data-demo="Online forms"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Online forms</span></a></li><li><a href="#" data-demo="Find a local branch"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Find a local branch</span></a></li><li><a href="#" data-demo="Contact us"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg><span>Contact us</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright"><strong>Demonstration only.</strong> © Meridian Banking Group 2014. This user-interface prototype was originally created in 2014 as part of a Digital Transformation programme and is presented as a demonstration of digital banking design and functionality.</p>
+      <p class="copyright copyright--continued">Meridian Bank is a fictional banking brand used exclusively for demonstration purposes. All customers, account details, balances and transactions are synthetic. No real banking services or financial transactions are provided.</p>
+    </div>
+  </footer>
+  <a class="back-to-top back-to-top--floating" href="#top" data-back-to-top="" hidden="">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-up"></use></svg></a><!--/prerender--></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
