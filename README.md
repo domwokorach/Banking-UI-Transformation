@@ -1,5 +1,15 @@
 # Digital UI Transformation
 
+## Engineering workspace: live demonstration
+
+[![Digital UI Transformation engineering workspace: Meridian Bank preview, developer terminal and simulated Jenkins pipeline at Step 19 of 19](docs/images/engineering-workspace.png)](https://ui-digital-transformation.vercel.app/)
+
+**[Launch the live demonstration](https://ui-digital-transformation.vercel.app/)**
+
+_A three-column engineering workspace demonstrating defect resolution, Git workflows, browser DevTools, code review, automated testing, code coverage, Jenkins CI/CD simulation and release risk assessment. The terminal output, test results and Jenkins pipeline shown are **simulated**: no command executes and nothing is built, pushed or deployed._
+
+**Demonstration outcome:** Step 19 of 19 completed, DEF-101 resolved and the simulated production deployment 100% successful.
+
 **Technology stack**
 
 ![HTML5](docs/badges/tech-html5.svg) ![CSS3](docs/badges/tech-css3.svg) ![JavaScript ES6+](docs/badges/tech-javascript.svg) ![Vite](docs/badges/tech-vite.svg) ![Node.js](docs/badges/tech-node.svg) ![npm](docs/badges/tech-npm.svg) ![Git](docs/badges/tech-git.svg) ![GitHub](docs/badges/tech-github.svg) ![Vitest](docs/badges/tech-vitest.svg) ![Playwright](docs/badges/tech-playwright.svg) ![ESLint](docs/badges/tech-eslint.svg) ![Prettier](docs/badges/tech-prettier.svg) ![Jenkins (simulated)](docs/badges/tech-jenkins.svg) ![Vercel](docs/badges/tech-vercel.svg)
@@ -259,8 +269,6 @@ proprietary typeface; the entry page offers a demo button instead of collecting 
 ## Engineering workspace (simulated)
 
 `npm run dev`, then open <http://localhost:5173/> (the old `/engineering-demo.html` URL redirects here). The original banking UI stays at <http://localhost:5173/dashboard.html> and is embedded unchanged (same-origin iframe, allow-listed pages only, so the workspace can never load itself).
-
-![Engineering workspace: banking preview, developer terminal and simulated Jenkins pipeline](docs/images/engineering-workspace.png)
 
 Three resizable columns (40 / 25 / 35 %): banking preview, a developer workspace (animated terminal, simulated DevTools, code review, test and coverage dashboard) and a simulated Jenkins pipeline with release-risk assessment. **Run guided demo** plays the 19-step defect-to-production workflow; it stops at the production approval gate until you press **Approve Deployment**. The **Scenario** selector switches between GO, CONDITIONAL GO and NO-GO (failing tests) outcomes. Append `?speed=10` to the URL to run faster.
 
