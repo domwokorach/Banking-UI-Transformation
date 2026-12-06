@@ -260,6 +260,8 @@ proprietary typeface; the entry page offers a demo button instead of collecting 
 
 `npm run dev`, then open <http://localhost:5173/> (the old `/engineering-demo.html` URL redirects here). The original banking UI stays at <http://localhost:5173/dashboard.html> and is embedded unchanged (same-origin iframe, allow-listed pages only, so the workspace can never load itself).
 
+![Engineering workspace: banking preview, developer terminal and simulated Jenkins pipeline](docs/images/engineering-workspace.png)
+
 Three resizable columns (40 / 25 / 35 %): banking preview, a developer workspace (animated terminal, simulated DevTools, code review, test and coverage dashboard) and a simulated Jenkins pipeline with release-risk assessment. **Run guided demo** plays the 19-step defect-to-production workflow; it stops at the production approval gate until you press **Approve Deployment**. The **Scenario** selector switches between GO, CONDITIONAL GO and NO-GO (failing tests) outcomes. Append `?speed=10` to the URL to run faster.
 
 - Everything is a simulation: no command executes, nothing is pushed or deployed, and all test/coverage numbers are labelled simulated.
