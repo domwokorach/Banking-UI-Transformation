@@ -27,6 +27,8 @@
     "test:update": "playwright test tests/visual --project=chromium --update-snapshots",
     "test:e2e": "playwright test",
     "test:ui": "playwright test --ui",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:report": "playwright show-report reports/html",
     "test:all": "npm run lint && npm run test:e2e && npm run audit && npm run lighthouse",
     "audit": "node tools/audit.js",
@@ -39,12 +41,14 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "chrome-launcher": "^1.2.3",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",
     "lighthouse": "^13.7.0",
     "prettier": "^3.10.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }
