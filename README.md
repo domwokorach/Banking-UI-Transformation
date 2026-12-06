@@ -18,11 +18,11 @@ npm run install:browsers   # one-off: Playwright browsers (Chromium, Firefox, We
 npm run dev                # http://localhost:5173/
 ```
 
-| Page | File | URL |
-|---|---|---|
-| Demo entry screen | `src/index.html` | `/` |
-| Account overview | `src/dashboard.html` | `/dashboard.html` |
-| Statement | `src/statement.html` | `/statement.html?account=classic\|esaver\|platinum` |
+| Page              | File                 | URL                                                 |
+| ----------------- | -------------------- | --------------------------------------------------- |
+| Demo entry screen | `src/index.html`     | `/`                                                 |
+| Account overview  | `src/dashboard.html` | `/dashboard.html`                                   |
+| Statement         | `src/statement.html` | `/statement.html?account=classic\|esaver\|platinum` |
 
 ## Project structure
 
@@ -59,7 +59,7 @@ Design notes:
 - **Mobile-first.** Base styles are the phone layout; `responsive.css` adds 600 / 768 / 1024 / 1200px steps, with fluid
   scaling up to Full HD and 4K. The desktop two-column geometry (625 + 272px) is preserved; at < 768px the logo is centred
   and the hamburger menu replaces the desktop navigation.
-- **No layout shift.** Header, banner, sidebar, products, footer and account cards are rendered by JS *and* baked into the HTML
+- **No layout shift.** Header, banner, sidebar, products, footer and account cards are rendered by JS _and_ baked into the HTML
   between `<!--prerender-->` markers (`npm run prerender`); JS then hydrates them.
 - **Simulated money.** Payments and transfers change balances in `sessionStorage` only; "Exit demonstration" clears it.
 - **Crisp images.** Logos and illustrations are SVG, so they stay sharp at any pixel density, including 4K.
@@ -67,36 +67,36 @@ Design notes:
 
 ## npm scripts
 
-| Script | Purpose |
-|---|---|
-| `npm run dev` | Vite dev server (port 5173, override with `DEV_PORT`) |
-| `npm run build` | Production build into `dist/` (all three pages) |
-| `npm run preview` | Serve `dist/` (port 4173) |
-| `npm run lint` / `lint:fix` | ESLint |
-| `npm run format` / `format:check` | Prettier (HTML and SVG are excluded: prerendered markup is whitespace-sensitive) |
-| `npm test` | All Chromium tests against the dev server |
-| `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time |
-| `npm run test:e2e` | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build |
-| `npm run test:update` | Regenerate visual baselines after an intentional change |
-| `npm run test:report` | Open the HTML report (`reports/html`) |
-| `npm run audit` | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse) |
-| `npm run lighthouse` | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json` |
-| `npm run test:all` | lint + e2e + audit + Lighthouse |
-| `npm run prerender` / `generate-data` | Regenerate prerendered markup (dev server must be running) / synthetic transactions |
+| Script                                                                                    | Purpose                                                                                              |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                                                             | Vite dev server (port 5173, override with `DEV_PORT`)                                                |
+| `npm run build`                                                                           | Production build into `dist/` (all three pages)                                                      |
+| `npm run preview`                                                                         | Serve `dist/` (port 4173)                                                                            |
+| `npm run lint` / `lint:fix`                                                               | ESLint                                                                                               |
+| `npm run format` / `format:check`                                                         | Prettier (HTML and SVG are excluded: prerendered markup is whitespace-sensitive)                     |
+| `npm test`                                                                                | All Chromium tests against the dev server                                                            |
+| `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time                                                                               |
+| `npm run test:e2e`                                                                        | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build                       |
+| `npm run test:update`                                                                     | Regenerate visual baselines after an intentional change                                              |
+| `npm run test:report`                                                                     | Open the HTML report (`reports/html`)                                                                |
+| `npm run audit`                                                                           | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse)                                  |
+| `npm run lighthouse`                                                                      | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json` |
+| `npm run test:all`                                                                        | lint + e2e + audit + Lighthouse                                                                      |
+| `npm run prerender` / `generate-data`                                                     | Regenerate prerendered markup (dev server must be running) / synthetic transactions                  |
 
 ## Testing
 
 Tests live in `tests/<category>/` and run through Playwright projects defined in `playwright.config.js`:
 
-| Category | Covers | Runs on |
-|---|---|---|
-| `functional/` | smoke (no console errors, no failed or external requests), navigation, forms and simulated payments, links, logo and menu, accordions | Chromium; smoke/navigation/forms/logo-and-menu also on Firefox, WebKit, Pixel 7, iPhone 14 |
-| `responsive/` | no horizontal overflow at 16 widths (320–2560), layout geometry, screenshots at 320 → 4K | Chromium |
-| `visual/` | pixel snapshots (mobile, tablet, desktop) | Chromium |
-| `accessibility/` | axe-core, skip link, focus order, names, headings, contrast | Chromium |
-| `performance/` | transfer-size budgets and layout shift on the production build | production-build project |
-| `security/` | secret scan, no real-looking personal data, no third-party brands/URLs/trackers, disclaimer present | Chromium |
-| `production/` | `dist/` contents, content types, hashed assets, built app works | production-build project |
+| Category         | Covers                                                                                                                                | Runs on                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `functional/`    | smoke (no console errors, no failed or external requests), navigation, forms and simulated payments, links, logo and menu, accordions | Chromium; smoke/navigation/forms/logo-and-menu also on Firefox, WebKit, Pixel 7, iPhone 14 |
+| `responsive/`    | no horizontal overflow at 16 widths (320–2560), layout geometry, screenshots at 320 → 4K                                              | Chromium                                                                                   |
+| `visual/`        | pixel snapshots (mobile, tablet, desktop)                                                                                             | Chromium                                                                                   |
+| `accessibility/` | axe-core, skip link, focus order, names, headings, contrast                                                                           | Chromium                                                                                   |
+| `performance/`   | transfer-size budgets and layout shift on the production build                                                                        | production-build project                                                                   |
+| `security/`      | secret scan, no real-looking personal data, no third-party brands/URLs/trackers, disclaimer present                                   | Chromium                                                                                   |
+| `production/`    | `dist/` contents, content types, hashed assets, built app works                                                                       | production-build project                                                                   |
 
 Outputs (all git-ignored): `reports/html` (HTML report), `reports/results.json`, `reports/screenshots/` (viewport screenshots),
 `reports/axe/`, `reports/test-results/` (failure screenshots and traces). Test ports: 4183 (dev) and 4174 (production preview).
