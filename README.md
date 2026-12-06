@@ -10,7 +10,7 @@ and tested end-to-end with **Playwright**.
 
 ## Quick start
 
-Requirements: Node.js 20 or newer (macOS, Windows or Linux).
+Requirements: Node.js 24 LTS (see `.nvmrc`; 22 or newer works) on macOS, Windows or Linux. CI uses the same `.nvmrc`.
 
 ```bash
 npm install
@@ -77,7 +77,7 @@ Design notes:
 | `npm test`                                                                                | All Chromium tests against the dev server                                                            |
 | `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time                                                                               |
 | `npm run test:e2e`                                                                        | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build                       |
-| `npm run test:update`                                                                     | Regenerate visual baselines after an intentional change                                              |
+| `npm run test:update`                                                                     | Regenerate visual baselines after an intentional change (see note below)                             |
 | `npm run test:report`                                                                     | Open the HTML report (`reports/html`)                                                                |
 | `npm run audit`                                                                           | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse)                                  |
 | `npm run lighthouse`                                                                      | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json` |
@@ -97,6 +97,12 @@ Tests live in `tests/<category>/` and run through Playwright projects defined in
 | `performance/`   | transfer-size budgets and layout shift on the production build                                                                        | production-build project                                                                   |
 | `security/`      | secret scan, no real-looking personal data, no third-party brands/URLs/trackers, disclaimer present                                   | Chromium                                                                                   |
 | `production/`    | `dist/` contents, content types, hashed assets, built app works                                                                       | production-build project                                                                   |
+
+**Visual baselines are Linux baselines.** Font rasterisation differs between operating systems, so the snapshots in
+`tests/__snapshots__/` are generated on the CI runner (Ubuntu) and the `visual/` tests will show small pixel diffs on macOS
+or Windows. To refresh them after an intentional UI change, download the `qa-reports` artifact from a failed CI run and copy
+the `*-actual.png` files over the baselines, or run `npm run test:update` inside the matching Playwright Docker image
+(`mcr.microsoft.com/playwright:v1.65.2-noble`).
 
 Outputs (all git-ignored): `reports/html` (HTML report), `reports/results.json`, `reports/screenshots/` (viewport screenshots),
 `reports/axe/`, `reports/test-results/` (failure screenshots and traces). Test ports: 4183 (dev) and 4174 (production preview).
