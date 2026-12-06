@@ -25,7 +25,7 @@ main {
 .site-header__top .container {
   display: flex;
   align-items: center;
-  min-height: 64px;
+  min-height: var(--header-height);
   gap: 12px;
 }
 .brand {
