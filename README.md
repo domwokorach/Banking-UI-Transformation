@@ -1,4 +1,4 @@
-# Meridian Bank – Digital Transformation 2014 UI demonstration
+# Digital Transformation 2014 UI demonstration
 
 A fictional, fully responsive internet-banking front end (HTML5, CSS3, vanilla ES modules) built and bundled with **Vite**
 and tested end-to-end with **Playwright**.
