@@ -68,7 +68,7 @@ export function headerHTML(active = 'accounts', customerName = 'Username') {
         <div class="nav-overlay" data-nav-overlay></div>
         <div class="header-actions">
           <a class="messages-link" href="#" data-demo="Messages" aria-label="Messages, 2 unread">${icon('mail')}<span class="messages-link__count" data-unread aria-hidden="true">2</span></a>
-                    <a class="exit-button" href="index.html" data-exit-demo>${icon('lock')}<span>Exit demonstration</span></a>
+                    <a class="exit-button" href="entry.html" data-exit-demo>${icon('lock')}<span>Exit demonstration</span></a>
         </div>
       </div>
     </div>

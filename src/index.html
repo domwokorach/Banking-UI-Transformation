@@ -3,116 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Internet Banking demonstration - Meridian Bank</title>
-  <meta name="description" content="A fictional internet banking user-interface demonstration. No real accounts, credentials or money are involved.">
+  <title>Engineering workspace - Meridian Bank demo</title>
+  <meta name="description" content="Simulated engineering workspace: banking UI, Git terminal, DevTools, code review, tests and a Jenkins CI/CD pipeline. Fictional brand, synthetic data.">
   <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="256x256">
-  <link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages/entry.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/engineering/engineering.css">
+  <link rel="stylesheet" href="css/engineering/terminal.css">
+  <link rel="stylesheet" href="css/engineering/pipeline.css">
+  <link rel="stylesheet" href="css/engineering/responsive.css">
 </head>
-<body id="top" class="entry" data-page="entry">
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="site-header__top">
-      <div class="container container--entry">
-        <a class="brand" href="dashboard.html" aria-label="Meridian Bank, fictional demonstration brand">
-          <img class="brand__banner" src="assets/images/meridian-banner.svg" alt="Meridian Bank" width="2172" height="724">
-        </a>
-        <a class="brand-mobile" href="dashboard.html" aria-label="Meridian Bank: account overview">
-          <img class="brand-mobile__logo" src="assets/images/meridian-mark.svg" alt="Meridian Bank" width="500" height="478">
-        </a>
-        <span class="demo-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-flask"></use></svg><span>Demo<span class="demo-badge__long"> only</span></span></span>
-        <p class="entry-header__note"><span class="header-tool__label">Demonstration only</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-flask"></use></svg></p>
+<body class="eng" data-page="engineering">
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar__brand">
+      <img src="assets/images/meridian-mark.svg" alt="" width="28" height="27">
+      <div><h1>Engineering workspace</h1><p>Meridian Bank · Digital Transformation Programme</p></div>
+    </div>
+    <button class="icon-btn topbar__burger" id="burger" type="button" aria-expanded="false" aria-controls="topbar-menu" aria-label="Open workspace menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="topbar__menu" id="topbar-menu">
+      <div class="wf" role="group" aria-label="Guided workflow">
+        <button class="btn btn--primary" id="wf-auto" type="button">▶ Run guided demo</button>
+        <button class="btn" id="wf-next" type="button">Next step ▸</button>
+        <button class="btn" id="wf-reset" type="button">Reset</button>
+        <label class="scn"><span>Scenario</span>
+          <select id="scenario" aria-label="Simulation scenario">
+            <option value="happy">Happy path (GO)</option>
+            <option value="warning">Minor risk (CONDITIONAL GO)</option>
+            <option value="failure">Failing tests (NO-GO)</option>
+          </select>
+        </label>
       </div>
+      <nav class="topbar__links" aria-label="Application pages"><a href="dashboard.html">Banking dashboard</a><a href="statement.html">Statement</a><a href="entry.html">Demo entry</a></nav>
     </div>
   </header>
-
-  <main id="main" tabindex="-1" class="entry-main">
-    <div class="container container--entry">
-      <h1 class="entry-title">Internet Banking demonstration</h1>
-      <div class="entry-grid">
-        <div class="entry-primary">
-          <section class="info-panel" aria-labelledby="info-title">
-            <svg class="info-panel__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-info"></use></svg>
-            <h2 class="info-panel__title" id="info-title">This is a demonstration, not a real bank</h2>
-            <p class="info-panel__text">There is nothing to log on to. Press the button below to explore a fictional customer's accounts. Please do not enter any real banking details: this demonstration never asks for, stores or sends them.</p>
-          </section>
-
-          <p class="entry-lead">The customer shown is entirely fictional, and every balance and transaction is synthetic.</p>
-
-          <div class="entry-customer">
-            <p class="entry-customer__label" id="customer-label">Demonstration customer</p>
-            <span class="entry-customer__value" aria-labelledby="customer-label">Username</span>
-            <p class="entry-customer__hint">No User ID, password or memorable information is needed.</p>
-          </div>
-
-          <div class="entry-actions">
-            <a class="btn" href="dashboard.html" id="demo-access">Enter the demonstration <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-right"></use></svg></a>
-          </div>
-
-          <section class="app-promo" aria-labelledby="app-title">
-            <img class="app-promo__image" src="assets/images/app-illustration.svg" alt="" width="88" height="110">
-            <div>
-              <h2 class="app-promo__title" id="app-title">Have you tried our Mobile Banking app?</h2>
-              <p class="app-promo__text">This promotional panel is illustrative only. There is no Meridian app: in a real service this is where the features of a mobile app would be described, such as contactless limits, subscriptions and PIN reminders.</p>
-              <a href="#" data-demo="Download the app">Download the app</a>
-            </div>
-          </section>
-        </div>
-
-        <aside class="entry-aside" aria-label="Help and information">
-          <div class="accordion">
-            <div class="accordion__item">
-              <h2 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="help-panel" id="help-trigger"><span>Need some help?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-down"></use></svg></button></h2>
-              <div class="accordion__panel" id="help-panel" role="region" aria-labelledby="help-trigger" hidden>
-                <p>Use <strong>Enter the demonstration</strong> to open the account overview. From there you can view a statement, search, filter and sort transactions, and try simulated payments and transfers.</p>
-                <p>Everything works offline in your browser using fictional data.</p>
-              </div>
-            </div>
-            <div class="accordion__item">
-              <h2 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="contact-panel" id="contact-trigger"><span>Contact Us</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-down"></use></svg></button></h2>
-              <div class="accordion__panel" id="contact-panel" role="region" aria-labelledby="contact-trigger" hidden>
-                <p>There is no real contact centre. Telephone numbers and addresses are deliberately not provided in this demonstration.</p>
-                <p>Fictional example: Meridian Bank Demo Desk, 1 Example Street, Testville.</p>
-              </div>
-            </div>
-          </div>
-
-          <section class="illustrative" aria-labelledby="illustrative-title">
-            <p class="illustrative__mark" aria-hidden="true">Demo</p>
-            <h2 class="illustrative__title" id="illustrative-title">Illustrative only</h2>
-            <p class="illustrative__text">No real deposits, protection schemes or regulatory status are represented on this page.</p>
-          </section>
-        </aside>
-      </div>
-    </div>
-  </main>
-
-  <footer class="entry-footer">
-    <div class="container container--entry">
-      <div class="entry-footer__top">
-        <nav aria-label="Footer">
-          <div class="entry-footer__links">
-            <a href="#" data-demo="Legal">Legal</a>
-            <a href="#" data-demo="Privacy">Privacy</a>
-            <a href="#" data-demo="Security">Security</a>
-            <a href="#" data-demo="Rates and charges">Rates and charges</a>
-            <a href="#" data-demo="Contact us">Contact us</a>
-          </div>
-        </nav>
-        <a class="back-to-top" href="#top" data-back-to-top>Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-chevron-up"></use></svg></a>
-      </div>
-      <p class="entry-footer__legal"><strong>Demonstration only.</strong> © Meridian Banking Group 2014. This user-interface prototype was originally created in 2014 as part of a Digital Transformation programme and is presented as a demonstration of digital banking design and functionality.</p>
-      <p class="entry-footer__legal entry-footer__legal--continued">Meridian Bank is a fictional banking brand used exclusively for demonstration purposes. All customers, account details, balances and transactions are synthetic. No real banking services or financial transactions are provided.</p>
-    </div>
+  <section class="wfbar" aria-label="Workflow progress">
+    <button class="wfbar__toggle" id="wf-toggle" type="button" aria-expanded="false" aria-controls="wf-list"><span id="wf-label">Step 0 of 19</span> <span id="wf-title">Ready: press “Run guided demo”</span></button>
+    <div class="wfbar__track" role="progressbar" aria-label="Workflow progress" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" id="wf-prog"><span></span></div>
+    <ol class="wfbar__list" id="wf-list" hidden></ol>
+  </section>
+  <nav class="mtabs" id="mtabs" role="tablist" aria-label="Workspace panels">
+    <button role="tab" type="button" data-tab="bank" aria-selected="true">Banking UI</button>
+    <button role="tab" type="button" data-tab="dev" aria-selected="false">Terminal</button>
+    <button role="tab" type="button" data-tab="jenkins" aria-selected="false">Jenkins</button>
+  </nav>
+  <main class="workspace" id="workspace" data-active="bank" tabindex="-1"></main>
+  <footer class="disclaimer">
+    <p><strong>Digital Transformation Programme — 2014 UI Demonstration.</strong> This engineering workspace illustrates defect resolution, Git workflows, automated testing, Jenkins CI/CD and release risk assessment. Meridian Bank is a fictional brand. All customer information, transactions and simulated engineering results are for demonstration purposes only.</p>
+    <p class="disclaimer__sub">The banking preview on the left is the original 2014-style UI, unchanged. The terminal, DevTools, review, test, Jenkins and release panels are modern tooling simulations built to showcase the workflow. No command is executed, nothing is pushed and nothing is deployed.</p>
   </footer>
-
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/engineering/engineering.js"></script>
 </body>
 </html>

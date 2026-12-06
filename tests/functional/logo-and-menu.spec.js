@@ -4,7 +4,7 @@ const { APP_PAGES, open } = require('../support/helpers');
 
 const box = async (loc) => await loc.boundingBox();
 
-for (const p of [{ name: 'entry', path: 'index.html' }, ...APP_PAGES.slice(0, 2)]) {
+for (const p of [{ name: 'entry', path: 'entry.html' }, ...APP_PAGES.slice(0, 2)]) {
   test.describe(`${p.name} logo`, () => {
     test('desktop: banner logo sits at the left of the header bar, vertically centred; mobile mark hidden', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });

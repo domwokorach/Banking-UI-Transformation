@@ -10,6 +10,8 @@ test.describe('dist/ contents', () => {
   test('contains all three pages, hashed bundles, data, icons and fonts; no source maps', () => {
     for (const f of [
       'index.html',
+      'entry.html',
+      'engineering-demo.html',
       'dashboard.html',
       'statement.html',
       'data/accounts.json',

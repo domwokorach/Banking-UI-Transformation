@@ -1,6 +1,6 @@
 // Shared helpers for the QA suite.
 const PAGES = [
-  { name: 'entry', path: 'index.html' },
+  { name: 'entry', path: 'entry.html' },
   { name: 'dashboard', path: 'dashboard.html' },
   { name: 'statement', path: 'statement.html' },
   { name: 'statement-esaver', path: 'statement.html?account=esaver' },
@@ -40,7 +40,7 @@ function watch(page) {
 async function open(page, path) {
   await page.goto(path);
   await page.waitForLoadState('networkidle');
-  if (!path.startsWith('index')) await page.locator('.account, .txn-row').first().waitFor();
+  if (!path.startsWith('entry')) await page.locator('.account, .txn-row').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
 }
 

@@ -2,7 +2,7 @@
 import { h, icon } from '../dom.js';
 import { createPanel } from '../panel.js';
 
-const PAGES = ['dashboard.html', 'statement.html', 'index.html'];
+const PAGES = ['dashboard.html', 'statement.html', 'entry.html'];
 const DEVICES = {
   desktop: { w: 1280, label: 'Desktop preview' },
   tablet: { w: 768, label: 'Tablet preview' },

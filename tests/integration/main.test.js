@@ -17,13 +17,13 @@ async function boot(file, page, { fetchOverrides, search = '' } = {}) {
 
 describe('entry page', () => {
   it('renders shared chrome and does not load any data', async () => {
-    await boot('index.html', 'entry');
+    await boot('entry.html', 'entry');
     expect(document.querySelector('.site-footer, .site-header, [data-mount]')).not.toBeNull();
     expect(fetch).not.toHaveBeenCalled();
   });
 
   it('wires demonstration links to a toast', async () => {
-    await boot('index.html', 'entry');
+    await boot('entry.html', 'entry');
     const link = document.querySelector('[data-demo]');
     if (link) {
       link.click();

@@ -1,7 +1,7 @@
-// Engineering workspace (engineering-demo.html): three-column layout, guided workflow, release gates. All simulated.
+// Engineering workspace (index.html): three-column layout, guided workflow, release gates. All simulated.
 const { test, expect } = require('../support/fixtures');
 
-const URL = '/engineering-demo.html?speed=25';
+const URL = '/?speed=25';
 const status = (page) => page.locator('[data-testid=build-status]');
 
 test.describe('engineering workspace', () => {

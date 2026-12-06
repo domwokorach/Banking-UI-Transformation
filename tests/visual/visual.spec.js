@@ -3,7 +3,7 @@ const { test, expect } = require('../support/fixtures');
 
 const VIEWPORTS = { mobile: { width: 375, height: 800 }, tablet: { width: 820, height: 1000 }, desktop: { width: 1280, height: 900 } };
 const PAGES = [
-  ['entry', 'index.html'],
+  ['entry', 'entry.html'],
   ['dashboard', 'dashboard.html'],
   ['statement', 'statement.html'],
 ];

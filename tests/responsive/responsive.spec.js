@@ -1,7 +1,7 @@
 const { test, expect } = require('../support/fixtures');
 
 const WIDTHS = [320, 360, 375, 390, 414, 480, 600, 768, 820, 1024, 1280, 1366, 1440, 1600, 1920, 2560];
-const PAGES = ['index.html', 'dashboard.html', 'statement.html'];
+const PAGES = ['entry.html', 'dashboard.html', 'statement.html'];
 
 for (const pageName of PAGES) {
   for (const width of WIDTHS) {

@@ -20,18 +20,19 @@ npm run install:browsers   # one-off: Playwright browsers (Chromium, Firefox, We
 npm run dev                # http://localhost:5173/
 ```
 
-| Page              | File                 | URL                                                 |
-| ----------------- | -------------------- | --------------------------------------------------- |
-| Demo entry screen | `src/index.html`     | `/`                                                 |
-| Account overview  | `src/dashboard.html` | `/dashboard.html`                                   |
-| Statement         | `src/statement.html` | `/statement.html?account=classic\|esaver\|platinum` |
+| Page                         | File                 | URL                                                 |
+| ---------------------------- | -------------------- | --------------------------------------------------- |
+| Engineering workspace (home) | `src/index.html`     | `/` (`/engineering-demo.html` redirects here)       |
+| Demo entry screen            | `src/entry.html`     | `/entry.html`                                       |
+| Account overview             | `src/dashboard.html` | `/dashboard.html`                                   |
+| Statement                    | `src/statement.html` | `/statement.html?account=classic\|esaver\|platinum` |
 
 ## Project structure
 
 ```
 .
 ├── src/                    Vite root – everything that is bundled
-│   ├── index.html  dashboard.html  statement.html      (the three build entry points)
+│   ├── index.html  entry.html  dashboard.html  statement.html      (build entry points; public/engineering-demo.html is a redirect stub)
 │   ├── css/
 │   │   ├── variables.css reset.css base.css layout.css components.css responsive.css   shared, mobile-first
 │   │   └── pages/          entry.css dashboard.css statement.css                       page-specific
@@ -152,7 +153,7 @@ proprietary typeface; the entry page offers a demo button instead of collecting 
 
 ## Engineering workspace (simulated)
 
-`npm run dev`, then open <http://localhost:5173/engineering-demo.html>. The original banking UI stays at <http://localhost:5173/dashboard.html> and is embedded unchanged (same-origin iframe, allow-listed pages only, so the workspace can never load itself).
+`npm run dev`, then open <http://localhost:5173/> (the old `/engineering-demo.html` URL redirects here). The original banking UI stays at <http://localhost:5173/dashboard.html> and is embedded unchanged (same-origin iframe, allow-listed pages only, so the workspace can never load itself).
 
 Three resizable columns (40 / 25 / 35 %): banking preview, a developer workspace (animated terminal, simulated DevTools, code review, test and coverage dashboard) and a simulated Jenkins pipeline with release-risk assessment. **Run guided demo** plays the 19-step defect-to-production workflow; it stops at the production approval gate until you press **Approve Deployment**. The **Scenario** selector switches between GO, CONDITIONAL GO and NO-GO (failing tests) outcomes. Append `?speed=10` to the URL to run faster.
 

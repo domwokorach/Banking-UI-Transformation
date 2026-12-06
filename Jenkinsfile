@@ -1,4 +1,4 @@
-// Declarative pipeline matching the stages shown in the simulated Jenkins panel (engineering-demo.html).
+// Declarative pipeline matching the stages shown in the simulated Jenkins panel (index.html).
 // Reference only: deploy stages are placeholders (echo) and nothing here deploys anywhere.
 pipeline {
   agent any

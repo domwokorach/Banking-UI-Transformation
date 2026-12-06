@@ -12,6 +12,12 @@ import { createRelease } from './components/release-assessment.js';
 import { createPanel } from './panel.js';
 import { h } from './dom.js';
 
+// The workspace owns '/'; never let it render inside a frame (prevents recursive iframe loading).
+if (window.self !== window.top) {
+  document.body.textContent = '';
+  throw new Error('Engineering workspace must not be framed.');
+}
+
 const params = new URLSearchParams(location.search);
 const speed = Math.min(50, Math.max(0.25, Number(params.get('speed')) || 1));
 const $ = (id) => document.getElementById(id);

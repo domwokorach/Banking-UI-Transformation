@@ -3,7 +3,7 @@ const { test, expect } = require('../support/fixtures');
 const { open } = require('../support/helpers');
 
 test('entry → dashboard → statement → dashboard → exit round trip', async ({ page }) => {
-  await open(page, 'index.html');
+  await open(page, 'entry.html');
   await page.getByRole('link', { name: /Enter the demonstration/ }).click();
   await expect(page).toHaveURL(/dashboard\.html$/);
   await page.locator('.account').first().getByRole('link', { name: 'View statement' }).click();
@@ -15,7 +15,7 @@ test('entry → dashboard → statement → dashboard → exit round trip', asyn
   await expect(page).toHaveURL(/dashboard\.html$/);
   if (isMobile) await page.locator('[data-menu-toggle]').click();
   await page.getByRole('link', { name: 'Exit demonstration' }).click();
-  await expect(page).toHaveURL(/index\.html$/);
+  await expect(page).toHaveURL(/entry\.html$/);
 });
 
 test('each account links to its own statement', async ({ page }) => {

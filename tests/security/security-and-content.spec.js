@@ -128,7 +128,7 @@ test.describe('demonstration disclaimer', () => {
     }
   }
   test('disclaimer text has readable contrast (≥4.5:1) against its background', async ({ page }) => {
-    for (const p of ['index.html', 'dashboard.html']) {
+    for (const p of ['entry.html', 'dashboard.html']) {
       await open(page, p);
       const ratio = await page.evaluate(() => {
         const el = document.querySelector('.copyright, .entry-footer__legal');

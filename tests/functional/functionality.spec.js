@@ -2,14 +2,14 @@ const { test, expect } = require('../support/fixtures');
 
 test.describe('entry', () => {
   test('demo access button goes straight to the dashboard and no credentials are requested @cross', async ({ page }) => {
-    await page.goto('index.html');
+    await page.goto('entry.html');
     await expect(page.locator('input[type="password"], input[type="text"], input[name*="user" i]')).toHaveCount(0);
     await expect(page.locator('.demo-badge').first()).toBeVisible();
     await page.getByRole('link', { name: /Enter the demonstration/ }).click();
     await expect(page).toHaveURL(/dashboard\.html$/);
   });
   test('accordions expand and collapse', async ({ page }) => {
-    await page.goto('index.html');
+    await page.goto('entry.html');
     const trigger = page.getByRole('button', { name: 'Need some help?' });
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -75,7 +75,7 @@ test.describe('dashboard', () => {
   });
   test('exit demonstration returns to the entry screen', async ({ page }) => {
     await page.getByRole('link', { name: 'Exit demonstration' }).click();
-    await expect(page).toHaveURL(/index\.html$/);
+    await expect(page).toHaveURL(/entry\.html$/);
   });
   test('links to unbuilt pages explain themselves rather than breaking', async ({ page }) => {
     await page.locator('.site-footer').getByRole('link', { name: 'FAQs' }).click();
