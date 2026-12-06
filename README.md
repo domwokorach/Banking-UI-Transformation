@@ -1,4 +1,4 @@
-# Digital Transformation 2014 UI demonstration
+# UI Digital Transformation 2014 UI demonstration
 
 ![Unit test coverage](docs/badges/coverage.svg)
 
