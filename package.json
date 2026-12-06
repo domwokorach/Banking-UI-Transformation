@@ -1,35 +1,50 @@
 {
-  "name": "banking-ui-demo",
+  "name": "meridian-bank-ui-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Fictional internet banking UI demonstration (static HTML/CSS/JS). Dev dependencies are for testing only.",
+  "description": "Meridian Bank - Digital Transformation 2014 UI demonstration (fictional bank, synthetic data). Static HTML/CSS/JS built with Vite.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs",
   "scripts": {
-    "start": "node tools/serve.js",
-    "test": "playwright test",
-    "test:update": "playwright test visual --update-snapshots",
-    "compare": "node tools/compare.js",
-    "prerender": "node tools/prerender.js",
     "dev": "vite",
+    "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve:prod": "vite build && vite preview --port 4174 --strictPort",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test --project=chromium",
+    "test:functional": "playwright test tests/functional tests/security --project=chromium",
+    "test:responsive": "playwright test tests/responsive --project=chromium",
+    "test:visual": "playwright test tests/visual --project=chromium",
+    "test:a11y": "playwright test tests/accessibility --project=chromium",
+    "test:perf": "playwright test tests/performance tests/production --project=production-build",
+    "test:update": "playwright test tests/visual --project=chromium --update-snapshots",
+    "test:e2e": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report reports/html",
+    "test:all": "npm run lint && npm run test:e2e && npm run audit && npm run lighthouse",
+    "audit": "node tools/audit.js",
+    "lighthouse": "vite build && node tools/lighthouse.js",
+    "prerender": "node tools/prerender.js",
+    "generate-data": "node tools/generate-data.js",
+    "install:browsers": "playwright install --with-deps"
   },
   "devDependencies": {
-    "@fontsource/source-sans-3": "5.2.5",
-    "@playwright/test": "1.65.2",
-    "pixelmatch": "6.0.0",
-    "pngjs": "7.0.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "lighthouse": "^13.7.0",
+    "prettier": "^3.10.2",
     "vite": "^8.4.1"
-  },
-  "main": "playwright.config.js",
-  "directories": {
-    "test": "tests"
-  },
-  "dependencies": {
-    "playwright": "^1.65.2",
-    "playwright-core": "^1.65.2"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  }
 }

@@ -1,0 +1,25 @@
+/* Account overview dashboard */
+.dashboard {
+  padding-block: 24px 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.dashboard__main {
+  min-width: 0;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.account-stack__loading,
+.account-stack__error {
+  background: var(--color-surface);
+  padding: 24px;
+  border-top: var(--border-accent-width) solid var(--color-primary);
+}
+.demo-notice {
+  background: var(--color-info-background);
+  padding: 12px 16px;
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+}

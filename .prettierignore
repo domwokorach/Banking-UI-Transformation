@@ -1,0 +1,9 @@
+dist/
+reports/
+node_modules/
+package-lock.json
+# HTML contains prerendered markup between <!--prerender--> markers; reformatting could change whitespace and layout.
+*.html
+*.svg
+tests/__snapshots__/
+public/data/

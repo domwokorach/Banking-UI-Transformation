@@ -1,69 +1,116 @@
-# Meridian Bank - internet banking UI demonstration
+# Meridian Bank – Digital Transformation 2014 UI demonstration
 
-A fictional, fully responsive internet-banking front end built with HTML5, CSS3 and vanilla ES modules.
-**Everything is a demonstration:** the brand, customer, balances and transactions are synthetic, no credentials are
-requested, and no network call leaves the local server. The reference screenshots in `../references` were used as
-design references only; their brand, logo and copy are not reproduced.
+A fictional, fully responsive internet-banking front end (HTML5, CSS3, vanilla ES modules) built and bundled with **Vite**
+and tested end-to-end with **Playwright**.
 
-## Run it
+> **Demonstration only.** Meridian Bank is a fictional banking brand used exclusively for demonstration purposes. This
+> user-interface prototype was originally created in 2014 as part of a Digital Transformation programme. All customers,
+> account details, balances and transactions are synthetic. No credentials are requested, no real banking services or
+> financial transactions are provided, and no network request leaves the local server.
 
-```bash
-npm install        # dev tooling only (Playwright, pixelmatch); the site itself has no dependencies
-npm start          # http://localhost:4173/   (or: python3 -m http.server 4173)
-```
+## Quick start
 
-Serve over HTTP: browsers block `fetch()` of the local JSON when a page is opened from `file://` (the page then shows an explanatory message).
-
-| Page | File |
-|---|---|
-| Demo entry screen | `index.html` |
-| Account overview | `dashboard.html` |
-| Statement (`?account=classic\|esaver\|platinum`) | `statement.html` |
-
-## Structure
-
-```
-index.html dashboard.html statement.html
-css/   variables reset base layout components entry dashboard statement responsive
-js/    app (entry) navigation components dashboard statement demo
-data/  accounts.json transactions.json notifications.json
-assets/ fonts (Source Sans 3, SIL OFL), icons/sprite.svg, images/
-tests/ responsive.spec.js visual.spec.js functionality.spec.js
-tools/ serve.js  generate-data.js  prerender.js  compare.js  shoot.js
-reports/ QA-REPORT.md, comparison sheets, Lighthouse JSON
-```
-
-Notes on design:
-- **Mobile-first.** Base styles are the phone layout; `responsive.css` adds 600 / 768 / 1024 / 1200px steps.
-- **No layout shift.** Header, banner, sidebar, products, footer and account cards are rendered by `js/components.js` / `js/dashboard.js`
-  *and* baked into the HTML by `npm run prerender` (between `<!--prerender-->` markers); JS hydrates them. Re-run it after editing those templates or the JSON.
-- **Simulated money.** Payments/transfers change balances in `sessionStorage` only; "Exit demonstration" clears it. The statement page shows the simulated entries.
-- **Links to pages that do not exist** (profile, FAQs, products...) are `href="#"` with `data-demo`; clicking shows a "Demonstration only" notice instead of a dead link.
-- Tables keep real table semantics (explicit ARIA roles) and restack as cards below 768px.
-
-## Tests
+Requirements: Node.js 20 or newer (macOS, Windows or Linux).
 
 ```bash
-npm test               # Playwright: 16 widths x 3 pages overflow/console checks, behaviour tests, visual baselines
-npm run test:update    # regenerate visual baselines after intentional changes
-npm run compare        # writes reports/compare-*.png (reference | render | diff) and prints mismatch %
+npm install
+npm run install:browsers   # one-off: Playwright browsers (Chromium, Firefox, WebKit)
+npm run dev                # http://localhost:5173/
 ```
-Projects: Chromium (everything), Firefox and an iPhone-13-sized viewport (tests tagged `@cross`). WebKit/Safari, Edge and
-Android Chrome were **not** run here (see QA report).
 
-## Deviations from the reference screenshots
+| Page | File | URL |
+|---|---|---|
+| Demo entry screen | `src/index.html` | `/` |
+| Account overview | `src/dashboard.html` | `/dashboard.html` |
+| Statement | `src/statement.html` | `/statement.html?account=classic\|esaver\|platinum` |
 
-| Deviation | Reason |
+## Project structure
+
+```
+.
+├── src/                    Vite root – everything that is bundled
+│   ├── index.html  dashboard.html  statement.html      (the three build entry points)
+│   ├── css/
+│   │   ├── variables.css reset.css base.css layout.css components.css responsive.css   shared, mobile-first
+│   │   └── pages/          entry.css dashboard.css statement.css                       page-specific
+│   ├── js/
+│   │   ├── main.js         entry module: renders shared chrome, wires behaviours, starts the page module
+│   │   ├── components/     chrome.js (header, footer, sidebar, accordions…)  navigation.js (menu, search, dropdowns)
+│   │   ├── pages/          dashboard.js  statement.js
+│   │   └── utils/          demo.js (session state, JSON loading, toasts, dialogs, formatting)
+│   └── assets/fonts/       Source Sans 3 (SIL OFL) – bundled and hashed by Vite via CSS @font-face
+├── public/                 copied verbatim to dist/ (referenced by URL from JS/HTML, so not hashed)
+│   ├── assets/icons/sprite.svg
+│   ├── assets/images/      meridian-banner.svg, meridian-mark.svg, app-illustration.svg, launch-banner.svg, favicon.png
+│   └── data/               accounts.json  transactions.json  notifications.json   (synthetic)
+├── tests/                  Playwright specs grouped by category (see Testing)
+│   ├── functional/ responsive/ visual/ accessibility/ performance/ security/ production/
+│   ├── support/helpers.js  shared page list, viewports, console/network watcher
+│   └── __snapshots__/      visual baselines
+├── tools/                  audit.js  lighthouse.js  prerender.js  generate-data.js
+├── docs/                   QA-REPORT.md  DEFECTS-AND-FIXES.md  REORGANISATION.md
+├── .github/workflows/      CI (lint, format check, tests, audit, Lighthouse)
+├── vite.config.mjs  playwright.config.js  eslint.config.mjs  .prettierrc.json  .editorconfig  .env.example
+└── reports/  dist/         generated – git-ignored
+```
+
+Design notes:
+
+- **Mobile-first.** Base styles are the phone layout; `responsive.css` adds 600 / 768 / 1024 / 1200px steps, with fluid
+  scaling up to Full HD and 4K. The desktop two-column geometry (625 + 272px) is preserved; at < 768px the logo is centred
+  and the hamburger menu replaces the desktop navigation.
+- **No layout shift.** Header, banner, sidebar, products, footer and account cards are rendered by JS *and* baked into the HTML
+  between `<!--prerender-->` markers (`npm run prerender`); JS then hydrates them.
+- **Simulated money.** Payments and transfers change balances in `sessionStorage` only; "Exit demonstration" clears it.
+- **Crisp images.** Logos and illustrations are SVG, so they stay sharp at any pixel density, including 4K.
+- **Links to pages that do not exist** are `href="#"` with `data-demo`; clicking shows a "Demonstration only" notice.
+
+## npm scripts
+
+| Script | Purpose |
 |---|---|
-| Brand name, logo, FSCS mark, copy, customer-facing legal text replaced; "Demo only" badge added; "Log out" is "Exit demonstration" | Fictional branding and persistent demo label required; no real regulatory claims |
-| Entry page has a "Demonstration customer" panel and an "Enter" button instead of User ID / checkbox / Continue | Must not collect credentials |
-| Banner text is dark green (`#013220`), not white; promo tab and "Apply online now" use dark text on lime | White on `#7FAC30` is 2.68:1 and fails WCAG 2.0 contrast; dark text is 5.3:1 |
-| "No thanks" button is `#4B7A1E` rather than the reference's lighter olive | White text on the original shade failed contrast |
-| Muted text `#6B6B6B` and "+"/promo accents `#B5D56F` on dark green | Contrast (4.5:1 minimum) |
-| Source Sans 3 instead of the bank's proprietary typeface | Legally available humanist sans; slightly wider glyphs |
-| Banner pointer notch under the nav bar omitted | Decorative; not required |
-| Launch banner photo replaced with an SVG rocket illustration | No licensed photography |
-| Statement date filters use native `type="date"` inputs; Search/Clear buttons wrap under the filters | Accessibility and mobile usability; 625px column is too narrow for one row |
-| Globe/pie/coin sidebar icons are simplified SVGs | Original artwork unavailable |
-| Reference screenshots are scaled captures: a 1280px desktop viewport (1600px for entry) is assumed, giving a 944px dashboard container with 625 + 272px columns | Derived by measurement; true source width is unknown |
-| Tablet and mobile layouts, mobile menu and footer accordions are proposals | No native references were supplied |
+| `npm run dev` | Vite dev server (port 5173, override with `DEV_PORT`) |
+| `npm run build` | Production build into `dist/` (all three pages) |
+| `npm run preview` | Serve `dist/` (port 4173) |
+| `npm run lint` / `lint:fix` | ESLint |
+| `npm run format` / `format:check` | Prettier (HTML and SVG are excluded: prerendered markup is whitespace-sensitive) |
+| `npm test` | All Chromium tests against the dev server |
+| `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time |
+| `npm run test:e2e` | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build |
+| `npm run test:update` | Regenerate visual baselines after an intentional change |
+| `npm run test:report` | Open the HTML report (`reports/html`) |
+| `npm run audit` | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse) |
+| `npm run lighthouse` | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json` |
+| `npm run test:all` | lint + e2e + audit + Lighthouse |
+| `npm run prerender` / `generate-data` | Regenerate prerendered markup (dev server must be running) / synthetic transactions |
+
+## Testing
+
+Tests live in `tests/<category>/` and run through Playwright projects defined in `playwright.config.js`:
+
+| Category | Covers | Runs on |
+|---|---|---|
+| `functional/` | smoke (no console errors, no failed or external requests), navigation, forms and simulated payments, links, logo and menu, accordions | Chromium; smoke/navigation/forms/logo-and-menu also on Firefox, WebKit, Pixel 7, iPhone 14 |
+| `responsive/` | no horizontal overflow at 16 widths (320–2560), layout geometry, screenshots at 320 → 4K | Chromium |
+| `visual/` | pixel snapshots (mobile, tablet, desktop) | Chromium |
+| `accessibility/` | axe-core, skip link, focus order, names, headings, contrast | Chromium |
+| `performance/` | transfer-size budgets and layout shift on the production build | production-build project |
+| `security/` | secret scan, no real-looking personal data, no third-party brands/URLs/trackers, disclaimer present | Chromium |
+| `production/` | `dist/` contents, content types, hashed assets, built app works | production-build project |
+
+Outputs (all git-ignored): `reports/html` (HTML report), `reports/results.json`, `reports/screenshots/` (viewport screenshots),
+`reports/axe/`, `reports/test-results/` (failure screenshots and traces). Test ports: 4183 (dev) and 4174 (production preview).
+
+## Security and data
+
+- All data in `public/data/*.json` is synthetic and deterministic (`tools/generate-data.js`). There are no real customers,
+  passwords, tokens or API keys; the `security/` tests scan the source for them on every run.
+- The only browser storage used is a demo `sessionStorage` key; no cookies, no `localStorage`, no third-party requests.
+- Dependencies are dev-only (build and test tooling). `npm run audit` records the result in `reports/npm-audit.json`.
+
+## Deviations from the original reference design
+
+Brand name, logo, regulatory marks and copy are fictional; some colours were adjusted for WCAG contrast; Source Sans 3 replaces a
+proprietary typeface; the entry page offers a demo button instead of collecting credentials. Details are in
+[docs/QA-REPORT.md](docs/QA-REPORT.md); the full list of changes from this reorganisation is in
+[docs/REORGANISATION.md](docs/REORGANISATION.md).

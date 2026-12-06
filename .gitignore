@@ -1,3 +1,20 @@
+# dependencies and build output
 node_modules/
+dist/
+
+# generated test / audit output (reproduce with npm run test:e2e, audit, lighthouse)
+reports/
 test-results/
 playwright-report/
+blob-report/
+playwright/.cache/
+
+# local environment and OS/editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

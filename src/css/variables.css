@@ -1,0 +1,87 @@
+/* Design tokens. Values marked (sampled) were read from the reference screenshots. */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Brand palette (specified) */
+  --color-primary: #016a4d;
+  --color-primary-dark: #014732;
+  --color-primary-deep: #02402b;
+  --color-accent: #7fac30;
+  --color-background: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-info-background: #e6ecf3;
+  --color-secondary-background: #f1f1f1;
+
+  /* Additional sampled colours */
+  --color-text: #333333;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #6b6b6b;
+  --color-heading: #016a4d;
+  --color-link: #016a4d;
+  --color-link-hover: #014732;
+  --color-warning: #e3264d; /* sampled: payment reminder banner */
+  --color-warning-dark: #c41e40;
+  --color-border: #bebebe; /* sampled: input border */
+  --color-divider: #dbdbdb; /* sampled: rules */
+  --color-row-divider: #e8e8e8;
+  --color-table-stripe: #fafafa;
+  --color-hover-surface: #f1f1f1;
+  --color-disabled-bg: #d9d9d9;
+  --color-disabled-text: #6b6b6b;
+  --color-info-icon: #1b5aa6;
+
+  /* Accessibility adjustments (see README, "Deviations"): reference white-on-lime fails contrast */
+  --color-on-accent: #013220;
+  --color-accent-dark: #4b7a1e;
+  --color-accent-light: #b5d56f;
+  --color-on-dark-muted: #cfe3da;
+  --color-focus: #1b5aa6;
+
+  /* Typography */
+  --font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-balance: 2.5rem;
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+
+  /* Layout */
+  --container-dashboard: 944px;
+  --container-entry: 1100px;
+  --gutter: 16px;
+  --header-height: 64px;
+  --tap-target: 44px;
+  --border-width: 1px;
+  --border-accent-width: 3px;
+}
