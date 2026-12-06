@@ -6,7 +6,7 @@ import { buildResults, totals } from '../data/demo-test-results.js';
 import { DIFF_FILES } from '../data/terminal-commands.js';
 import { decide, computeGates } from '../release-gates.js';
 
-const GEO = { colW: 104, padX: 46, rowGap: 58, cy: 86, r: 15, rSmall: 9, height: 196, elbow: 14 };
+const GEO = { colW: 78, padX: 34, rowGap: 58, cy: 86, r: 15, rSmall: 9, height: 196, elbow: 14 };
 const width = () => GEO.padX * 2 + (COLUMNS.length - 1) * GEO.colW;
 const colX = (i) => GEO.padX + i * GEO.colW;
 const nodeY = (col, k) => GEO.cy + (k - (col.nodes.length - 1) / 2) * GEO.rowGap;
@@ -25,7 +25,7 @@ function wrapLabel(text) {
   const lines = [];
   let cur = '';
   for (const w of words) {
-    if ((cur + ' ' + w).trim().length > 11 && cur) {
+    if ((cur + ' ' + w).trim().length > 10 && cur) {
       lines.push(cur);
       cur = w;
     } else cur = (cur + ' ' + w).trim();

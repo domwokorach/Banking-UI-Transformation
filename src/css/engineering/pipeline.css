@@ -218,7 +218,7 @@
 }
 .jk-graph {
   display: block;
-  min-width: 640px;
+  min-width: 480px;
   width: 100%;
   height: auto;
 }
