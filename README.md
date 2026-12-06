@@ -98,11 +98,11 @@ Tests live in `tests/<category>/` and run through Playwright projects defined in
 | `security/`      | secret scan, no real-looking personal data, no third-party brands/URLs/trackers, disclaimer present                                   | Chromium                                                                                   |
 | `production/`    | `dist/` contents, content types, hashed assets, built app works                                                                       | production-build project                                                                   |
 
-**Visual baselines are Linux baselines.** Font rasterisation differs between operating systems, so the snapshots in
-`tests/__snapshots__/` are generated on the CI runner (Ubuntu) and the `visual/` tests will show small pixel diffs on macOS
-or Windows. To refresh them after an intentional UI change, download the `qa-reports` artifact from a failed CI run and copy
-the `*-actual.png` files over the baselines, or run `npm run test:update` inside the matching Playwright Docker image
-(`mcr.microsoft.com/playwright:v1.65.2-noble`).
+**Visual baselines are per operating system.** Font rasterisation differs between platforms, so snapshots are stored as
+`<name>-darwin.png` (macOS) and `<name>-linux.png` (CI) in `tests/__snapshots__/`. `npm run test:update` refreshes the
+baselines for the OS you run it on. To refresh the Linux ones after an intentional UI change, copy the `*-actual.png` files
+from the `qa-reports` artifact of a failed CI run (or run `test:update` in `mcr.microsoft.com/playwright:v1.65.2-noble`)
+and rename them to `-linux.png`.
 
 Outputs (all git-ignored): `reports/html` (HTML report), `reports/results.json`, `reports/screenshots/` (viewport screenshots),
 `reports/axe/`, `reports/test-results/` (failure screenshots and traces). Test ports: 4183 (dev) and 4174 (production preview).

@@ -16,7 +16,7 @@ const PROD_ONLY = /(production|performance)[\\/]/;
 module.exports = defineConfig({
   testDir: './tests',
   outputDir: 'reports/test-results',
-  snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}{ext}',
+  snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}-{platform}{ext}',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
