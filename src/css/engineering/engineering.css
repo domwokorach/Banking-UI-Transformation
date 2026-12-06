@@ -288,7 +288,9 @@ body.eng {
 .is-resizing iframe {
   pointer-events: none;
 }
-.workspace[data-focus] .panel:not([data-state='max']) {
+/* The other panels are removed, so the maximised one must span every track rather than auto-place into the first (0px) one. */
+.workspace[data-focus] > .panel[data-state='max'] {
+  grid-column: 1 / -1;
 }
 .workspace[data-focus='bank'] > :not(#panel-bank),
 .workspace[data-focus='dev'] > :not(#panel-dev),
