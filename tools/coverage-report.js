@@ -9,6 +9,8 @@
 //   node tools/coverage-report.js                 print summary, write reports/coverage-summary.md and the badge
 //   node tools/coverage-report.js --require-e2e   also fail when the browser coverage report is missing (CI)
 //
+// The per-metric badges (statements, branches, ...) are written by tools/generate-badges.js from the same reports.
+//
 // Exit code 1 when a mandatory threshold is not met. Writes to $GITHUB_STEP_SUMMARY when it is set.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,6 +22,7 @@ const CSS_FLOOR = 70; // regression floor for CSS used-bytes/lines; see README (
 const METRICS = ['statements', 'branches', 'functions', 'lines'];
 const BADGE_FILE = path.join(ROOT, 'docs/badges/coverage.svg');
 const MARKDOWN_FILE = path.join(ROOT, 'reports/coverage-summary.md');
+const DOCS_MARKDOWN_FILE = path.join(ROOT, 'docs/reports/coverage-summary.md'); // committed copy, linked from the README
 
 const args = new Set(process.argv.slice(2));
 const requireE2E = args.has('--require-e2e');
@@ -181,6 +184,8 @@ const markdown = md.join('\n');
 
 fs.mkdirSync(path.dirname(MARKDOWN_FILE), { recursive: true });
 fs.writeFileSync(MARKDOWN_FILE, markdown);
+fs.mkdirSync(path.dirname(DOCS_MARKDOWN_FILE), { recursive: true });
+fs.writeFileSync(DOCS_MARKDOWN_FILE, markdown);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
 
 /* ---------- terminal ---------- */
@@ -204,15 +209,16 @@ for (const n of notes) console.log(`\nNote: ${n}`);
 
 /* ---------- badge (unit coverage: lowest of the four metrics, measured by this run) ---------- */
 if (lowest !== null) {
-  const label = 'unit coverage';
-  const value = `${Math.floor(lowest * 10) / 10}%`;
-  const color = lowest >= TARGET ? '#4c1' : lowest >= MINIMUM ? '#a4a61d' : '#e05d44';
-  const w = (s) => Math.round(s.length * 6.4 + 10);
-  const [lw, rw] = [w(label), w(value)];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${label}: ${value}"><title>${label}: ${value} (lowest of statements, branches, functions and lines)</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="r"><rect width="${lw + rw}" height="20" rx="3" fill="#fff"/></clipPath><g clip-path="url(#r)"><rect width="${lw}" height="20" fill="#555"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/><rect width="${lw + rw}" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11"><text x="${lw / 2}" y="14">${label}</text><text x="${lw + rw / 2}" y="14">${value}</text></g></svg>\n`;
+  const { renderBadge, coverageBadge } = require('./lib/badge');
+  const badge = coverageBadge(
+    'unit coverage',
+    lowest,
+    'unit coverage: lowest of statements, branches, functions and lines (Vitest, V8, jsdom)',
+  );
+  const svg = renderBadge(badge);
   fs.mkdirSync(path.dirname(BADGE_FILE), { recursive: true });
   if (!fs.existsSync(BADGE_FILE) || fs.readFileSync(BADGE_FILE, 'utf8') !== svg) fs.writeFileSync(BADGE_FILE, svg);
-  console.log(`\nBadge: ${rel(BADGE_FILE)} (${value})`);
+  console.log(`\nBadge: ${rel(BADGE_FILE)} (${badge.value})`);
 }
 
 if (failures.length) {
