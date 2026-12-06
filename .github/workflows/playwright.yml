@@ -4,6 +4,8 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+permissions:
+  contents: read
 jobs:
   test:
     timeout-minutes: 30
@@ -18,6 +20,10 @@ jobs:
       - run: npx playwright install --with-deps
       - run: npm run lint
       - run: npm run format:check
+      # Records the ESLint/Prettier outcome for the badges. Runs even after a failure above; it cannot turn a failure into a pass.
+      - name: Record lint and format results
+        if: ${{ !cancelled() }}
+        run: npm run quality:checks
       # Unit + integration tests (Vitest, V8 coverage). Fails below the 80% minimum configured in vitest.config.mjs.
       - name: Unit and integration tests with coverage
         run: npm run test:coverage
@@ -37,8 +43,21 @@ jobs:
           fi
       - run: npm run test:e2e
         if: ${{ !cancelled() }}
+      # Audit and Lighthouse still run after an earlier failure so the release assessment has complete evidence.
       - run: npm run audit
+        if: ${{ !cancelled() }}
       - run: npm run lighthouse
+        if: ${{ !cancelled() }}
+      # Badges and reports are generated from the measured results above and never commit anything.
+      - name: Generate badges
+        if: ${{ !cancelled() }}
+        run: npm run badges:generate
+      - name: Validate badges
+        if: ${{ !cancelled() }}
+        run: npm run badges:check
+      - name: Generate QA summary and release assessment (job summary)
+        if: ${{ !cancelled() }}
+        run: npm run reports:generate -- --require-go
       - name: Upload coverage reports (HTML, JSON, JSON summary, LCOV)
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -50,6 +69,15 @@ jobs:
             reports/coverage-summary.md
             docs/badges/coverage.svg
           if-no-files-found: warn
+          retention-days: 30
+      - name: Upload badges and Markdown reports
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: badges-and-reports
+          path: |
+            docs/badges/
+            docs/reports/
           retention-days: 30
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

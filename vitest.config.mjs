@@ -11,6 +11,9 @@ export default defineConfig({
   root: import.meta.dirname,
   test: {
     environment: 'jsdom',
+    // JSON results feed the unit/integration test-count badges (tools/lib/metrics.js).
+    reporters: ['default', 'json'],
+    outputFile: { json: 'reports/unit-results.json' },
     include: ['tests/{unit,integration}/**/*.test.js'],
     setupFiles: ['tests/support/vitest-setup.js'],
     restoreMocks: true,

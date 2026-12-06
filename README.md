@@ -1,6 +1,89 @@
-# UI Digital Transformation 2014 UI demonstration
+# Digital UI Transformation
 
-![Unit test coverage](docs/badges/coverage.svg)
+**Technology stack**
+
+![HTML5](docs/badges/tech-html5.svg) ![CSS3](docs/badges/tech-css3.svg) ![JavaScript ES6+](docs/badges/tech-javascript.svg) ![Vite](docs/badges/tech-vite.svg) ![Node.js](docs/badges/tech-node.svg) ![npm](docs/badges/tech-npm.svg) ![Git](docs/badges/tech-git.svg) ![GitHub](docs/badges/tech-github.svg) ![Vitest](docs/badges/tech-vitest.svg) ![Playwright](docs/badges/tech-playwright.svg) ![ESLint](docs/badges/tech-eslint.svg) ![Prettier](docs/badges/tech-prettier.svg) ![Jenkins (simulated)](docs/badges/tech-jenkins.svg) ![Vercel](docs/badges/tech-vercel.svg)
+
+**Unit and integration testing**
+
+[![Unit tests](docs/badges/unit-tests.svg)](docs/reports/qa-summary.md) [![Integration tests](docs/badges/integration-tests.svg)](docs/reports/qa-summary.md) [![Tests passed](docs/badges/tests-passed.svg)](docs/reports/qa-summary.md) [![Tests failed](docs/badges/tests-failed.svg)](docs/reports/qa-summary.md) [![Tests skipped](docs/badges/tests-skipped.svg)](docs/reports/qa-summary.md)
+
+**Browser E2E testing**
+
+[![E2E tests](docs/badges/e2e-tests.svg)](docs/reports/qa-summary.md) [![Functional tests](docs/badges/functional-tests.svg)](docs/reports/qa-summary.md) [![Regression tests](docs/badges/regression-tests.svg)](docs/reports/qa-summary.md) [![Production build tests](docs/badges/production-build-tests.svg)](docs/reports/qa-summary.md) [![Performance tests](docs/badges/performance-tests.svg)](docs/reports/qa-summary.md)
+
+**Code coverage (unit and browser coverage are measured separately and never combined)**
+
+[![coverage](docs/badges/coverage.svg)](docs/reports/coverage-summary.md) [![unit-statements](docs/badges/unit-statements.svg)](docs/reports/coverage-summary.md) [![unit-branches](docs/badges/unit-branches.svg)](docs/reports/coverage-summary.md) [![unit-functions](docs/badges/unit-functions.svg)](docs/reports/coverage-summary.md) [![unit-lines](docs/badges/unit-lines.svg)](docs/reports/coverage-summary.md) [![e2e-coverage](docs/badges/e2e-coverage.svg)](docs/reports/coverage-summary.md) [![e2e-statements](docs/badges/e2e-statements.svg)](docs/reports/coverage-summary.md) [![e2e-branches](docs/badges/e2e-branches.svg)](docs/reports/coverage-summary.md) [![e2e-functions](docs/badges/e2e-functions.svg)](docs/reports/coverage-summary.md) [![e2e-lines](docs/badges/e2e-lines.svg)](docs/reports/coverage-summary.md) [![css-bytes](docs/badges/css-bytes.svg)](docs/reports/coverage-summary.md) [![css-lines](docs/badges/css-lines.svg)](docs/reports/coverage-summary.md)
+
+**Code quality**
+
+![ESLint result](docs/badges/eslint.svg) ![Prettier result](docs/badges/prettier.svg)
+
+**Visual regression**
+
+[![Visual regression](docs/badges/visual-regression.svg)](docs/reports/qa-summary.md)
+
+**Accessibility (automated checks only; not a WCAG conformance claim)**
+
+[![axe violations](docs/badges/accessibility.svg)](docs/reports/qa-summary.md) [![Accessibility tests](docs/badges/accessibility-tests.svg)](docs/reports/qa-summary.md)
+
+**Security**
+
+[![npm audit](docs/badges/security.svg)](docs/reports/qa-summary.md)
+
+**Performance (Lighthouse, lowest score across pages and profiles)**
+
+![Lighthouse performance](docs/badges/lighthouse-performance.svg) ![Lighthouse accessibility](docs/badges/lighthouse-accessibility.svg) ![Lighthouse best-practices](docs/badges/lighthouse-best-practices.svg) ![Lighthouse seo](docs/badges/lighthouse-seo.svg)
+
+**CI/CD**
+
+[![QA workflow](https://github.com/domwokorach/UI-Digital-Transformation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/domwokorach/UI-Digital-Transformation/actions/workflows/playwright.yml) [![Build](docs/badges/build.svg)](https://github.com/domwokorach/UI-Digital-Transformation/actions/workflows/playwright.yml) [![Quality gate](docs/badges/quality-gate.svg)](docs/reports/release-assessment.md) [![Coverage threshold](docs/badges/coverage-threshold.svg)](docs/reports/coverage-summary.md) ![Jenkins (simulated pipeline demonstration, not a deployment system)](docs/badges/tech-jenkins.svg)
+
+**Production deployment (health only; independent of QA results)**
+
+[![Production deployment](docs/badges/production-deployment.svg)](https://ui-digital-transformation.vercel.app/)
+
+**Browser compatibility**
+
+[![Chromium](docs/badges/chromium.svg)](docs/reports/qa-summary.md) [![Firefox](docs/badges/firefox.svg)](docs/reports/qa-summary.md) [![WebKit](docs/badges/webkit.svg)](docs/reports/qa-summary.md) [![Mobile Chrome](docs/badges/mobile-chrome.svg)](docs/reports/qa-summary.md) [![Mobile Safari](docs/badges/mobile-safari.svg)](docs/reports/qa-summary.md) [![Production build](docs/badges/production-build.svg)](docs/reports/qa-summary.md)
+
+**Responsive design**
+
+[![desktop layout](docs/badges/responsive-desktop.svg)](docs/reports/qa-summary.md) [![tablet layout](docs/badges/responsive-tablet.svg)](docs/reports/qa-summary.md) [![mobile layout](docs/badges/responsive-mobile.svg)](docs/reports/qa-summary.md) [![Responsive tests](docs/badges/responsive-tests.svg)](docs/reports/qa-summary.md)
+
+**Release readiness**
+
+[![Release readiness](docs/badges/release-readiness.svg)](docs/reports/release-assessment.md)
+
+## Quality dashboard
+
+Measured results only. Regenerate with `npm run reports:generate`; full detail in [QA summary](docs/reports/qa-summary.md), [coverage summary](docs/reports/coverage-summary.md) and [release assessment](docs/reports/release-assessment.md). Jenkins in the engineering workspace is a simulation and is not part of these results.
+
+<!-- prettier-ignore-start -->
+<!-- qa-dashboard:start -->
+_Generated by `npm run reports:generate` from measured results; do not edit by hand._
+
+| Measure | Result |
+| --- | --- |
+| Total tests (unit + integration + browser E2E) | 745 |
+| Passed | 743 |
+| Failed | 0 |
+| Skipped | 2 |
+| Unit and integration coverage (lowest of 4 metrics) | 85.76% |
+| Browser E2E JavaScript coverage (lowest of 4 metrics) | 90.84% |
+| CSS coverage (used bytes / lines) | 94.22% / 94.19% |
+| Visual regression | 9 passed, 0 failed, 0 skipped |
+| Accessibility (automated axe-core scan; not a WCAG conformance claim) | 0 violations in 10 scans, 10 items for manual review |
+| Security (npm audit) | 0 vulnerabilities (0 critical, 0 high, 0 moderate, 0 low) |
+| Lighthouse (lowest across 3 pages, mobile and desktop) | performance 99, accessibility 93, best practices 100, SEO 91 |
+| Measured on | 2026-12-06, commit `3c02026`, local run |
+| GitHub Actions workflow | [QA workflow](https://github.com/domwokorach/UI-Digital-Transformation/actions/workflows/playwright.yml) |
+| **Release decision** | **GO** (11 of 11 mandatory checks passed) |
+<!-- qa-dashboard:end -->
+<!-- prettier-ignore-end -->
+
+## About
 
 A fictional, fully responsive internet-banking front end (HTML5, CSS3, vanilla ES modules) built and bundled with **Vite**
 and tested end-to-end with **Playwright**.
@@ -51,8 +134,8 @@ npm run dev                # http://localhost:5173/
 │   ├── functional/ responsive/ visual/ accessibility/ performance/ security/ production/   Playwright
 │   ├── support/            helpers.js (Playwright), fixtures.js (browser coverage), unit-helpers.js (Vitest)
 │   └── __snapshots__/      visual baselines
-├── tools/                  audit.js  lighthouse.js  prerender.js  generate-data.js
-├── docs/                   QA-REPORT.md  DEFECTS-AND-FIXES.md  REORGANISATION.md
+├── tools/                  audit.js  lighthouse.js  prerender.js  generate-data.js  coverage-report.js  generate-badges.js  generate-qa-report.js  quality-checks.js  verify-deployment.js  lib/ (badge, metrics, release)
+├── docs/                   QA-REPORT.md  DEFECTS-AND-FIXES.md  REORGANISATION.md  badges/ (generated SVGs)  reports/ (generated Markdown)
 ├── .github/workflows/      CI (lint, format check, tests, audit, Lighthouse)
 ├── vite.config.mjs  vitest.config.mjs  playwright.config.js  playwright.coverage.config.js  eslint.config.mjs  .prettierrc.json  .editorconfig  .env.example
 └── reports/  dist/         generated – git-ignored (docs/badges/coverage.svg is the one generated file that is committed)
@@ -71,26 +154,29 @@ Design notes:
 
 ## npm scripts
 
-| Script                                                                                    | Purpose                                                                                              |
-| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `npm run dev`                                                                             | Vite dev server (port 5173, override with `DEV_PORT`)                                                |
-| `npm run build`                                                                           | Production build into `dist/` (all three pages)                                                      |
-| `npm run preview`                                                                         | Serve `dist/` (port 4173)                                                                            |
-| `npm run lint` / `lint:fix`                                                               | ESLint                                                                                               |
-| `npm run format` / `format:check`                                                         | Prettier (HTML and SVG are excluded: prerendered markup is whitespace-sensitive)                     |
-| `npm test`                                                                                | All Chromium tests against the dev server                                                            |
-| `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time                                                                               |
-| `npm run test:unit`                                                                       | Vitest unit + integration tests (`tests/unit`, `tests/integration`, jsdom)                           |
-| `npm run test:coverage`                                                                   | Same, with V8 coverage → `reports/coverage/`; fails below 80%                                        |
-| `npm run test:coverage:e2e`                                                               | Chromium Playwright suite with JS + CSS coverage → `reports/coverage-e2e/`                           |
-| `npm run test:coverage:report`                                                            | Combined summary, uncovered code, threshold check, badge (`docs/badges/coverage.svg`)                |
-| `npm run test:e2e`                                                                        | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build                       |
-| `npm run test:update`                                                                     | Regenerate visual baselines after an intentional change (see note below)                             |
-| `npm run test:report`                                                                     | Open the HTML report (`reports/html`)                                                                |
-| `npm run audit`                                                                           | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse)                                  |
-| `npm run lighthouse`                                                                      | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json` |
-| `npm run test:all`                                                                        | lint + format + coverage (unit, browser) + e2e + audit + Lighthouse                                  |
-| `npm run prerender` / `generate-data`                                                     | Regenerate prerendered markup (dev server must be running) / synthetic transactions                  |
+| Script                                                                                    | Purpose                                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                                                             | Vite dev server (port 5173, override with `DEV_PORT`)                                                 |
+| `npm run build`                                                                           | Production build into `dist/` (all three pages)                                                       |
+| `npm run preview`                                                                         | Serve `dist/` (port 4173)                                                                             |
+| `npm run lint` / `lint:fix`                                                               | ESLint                                                                                                |
+| `npm run format` / `format:check`                                                         | Prettier (HTML and SVG are excluded: prerendered markup is whitespace-sensitive)                      |
+| `npm test`                                                                                | All Chromium tests against the dev server                                                             |
+| `npm run test:functional` · `test:responsive` · `test:visual` · `test:a11y` · `test:perf` | One category at a time                                                                                |
+| `npm run test:unit`                                                                       | Vitest unit + integration tests (`tests/unit`, `tests/integration`, jsdom)                            |
+| `npm run test:coverage`                                                                   | Same, with V8 coverage → `reports/coverage/`; fails below 80%                                         |
+| `npm run test:coverage:e2e`                                                               | Chromium Playwright suite with JS + CSS coverage → `reports/coverage-e2e/`                            |
+| `npm run test:coverage:report`                                                            | Combined summary, uncovered code, threshold check, badge (`docs/badges/coverage.svg`)                 |
+| `npm run badges:generate` · `badges:check`                                                | Write every SVG in `docs/badges/` from the measured reports / verify they exist and are accessible    |
+| `npm run reports:generate`                                                                | `docs/reports/qa-summary.md`, `release-assessment.md` and the README dashboard (`--require-go` gates) |
+| `npm run quality:checks` · `deployment:verify`                                            | Record ESLint/Prettier results / probe the production URL (for the badges)                            |
+| `npm run test:e2e`                                                                        | Every project: Chromium, Firefox, WebKit, Pixel 7, iPhone 14, production build                        |
+| `npm run test:update`                                                                     | Regenerate visual baselines after an intentional change (see note below)                              |
+| `npm run test:report`                                                                     | Open the HTML report (`reports/html`)                                                                 |
+| `npm run audit`                                                                           | `npm audit` → `reports/npm-audit.json` (fails on moderate or worse)                                   |
+| `npm run lighthouse`                                                                      | Build, then Lighthouse (mobile + desktop) → `reports/lighthouse/`, `reports/lighthouse-summary.json`  |
+| `npm run test:all`                                                                        | lint + format + coverage (unit, browser) + e2e + audit + Lighthouse                                   |
+| `npm run prerender` / `generate-data`                                                     | Regenerate prerendered markup (dev server must be running) / synthetic transactions                   |
 
 ## Testing
 
@@ -136,6 +222,25 @@ Two independent measurements, both generated by `npm run test:coverage` / `test:
   map one-to-one onto `src/`. Specs that open their own browser contexts are not recorded.
 - **Refreshing the badge.** Run `npm run test:coverage && npm run test:coverage:report` and commit `docs/badges/coverage.svg`.
   CI raises a warning if the committed badge differs from the coverage it measured.
+
+## Badges, reports and release readiness
+
+Every badge in `docs/badges/` is generated by `npm run badges:generate` from the reports a real run produces
+(`reports/unit-results.json`, `results.json`, `coverage*/`, `axe/`, `npm-audit.json`, `lighthouse-summary.json`,
+`quality-checks.json`). Nothing is hard-coded: a missing or invalid report gives a grey **unavailable** badge, tests that did
+not run show **not run**, and failures are red. Coverage badges use bright green (95%+), green (90+), yellow-green (80+),
+orange (70+) and red; the headline coverage badges show the lowest of the four metrics, truncated, never rounded up.
+
+- **Definitions.** _Regression_ = functional + responsive + visual specs. _Cross-browser_ = the Firefox, WebKit, Pixel 7 and iPhone 14
+  projects. Lighthouse badges show the **lowest** score over 3 pages x mobile/desktop. The accessibility badge counts automated axe-core
+  violations only; passing it does not establish WCAG conformance.
+- **Release decision** (`docs/reports/release-assessment.md`): **GO** (all mandatory checks passed), **CONDITIONAL GO** (passed, and
+  every non-blocking risk is listed in `docs/release-acceptance.json` as `{"acceptedRisks": [{"id": "...", "reason": "...", "approvedBy": "..."}]}`),
+  **NO-GO** (a mandatory test or gate failed) or **PENDING** (evidence missing). The simulated Jenkins pipeline and the Vercel
+  deployment are not inputs; the deployment badge reports HTTP health only.
+- **Publication strategy.** CI never commits. It regenerates badges and reports, uploads them as the `badges-and-reports` artifact,
+  and `badges:check` fails on malformed badges and warns when the committed ones are stale. To refresh them, run the scripts locally
+  and commit `docs/badges/` and `docs/reports/` in a pull request, so branch protection and review still apply and no CI loop is possible.
 
 ## Security and data
 
